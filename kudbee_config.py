@@ -35,7 +35,7 @@ _DEFAULTS = {
     "active_profile": "lyrics",
     "server": {
         "local_base": "http://localhost:8000",
-        "public_base": "https://8000-01kwn2vv1y4btxw77ybvmvzne4.cloudspaces.litng.ai",
+        "public_base": os.getenv("KUDBEE_PUBLIC_URL", "http://localhost:8000"),
     },
     "profiles": {"lyrics": dict(_DEFAULT_PROFILE)},
     "ui": {

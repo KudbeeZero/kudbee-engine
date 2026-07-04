@@ -1,865 +1,0 @@
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:18<02:09, 18.53s/it]Fetching 8 files:  25%|██▌       | 2/8 [00:20<00:51,  8.57s/it]Fetching 8 files:  38%|███▊      | 3/8 [00:20<00:24,  4.98s/it]Fetching 8 files:  50%|█████     | 4/8 [00:21<00:12,  3.16s/it]Fetching 8 files:  75%|███████▌  | 6/8 [00:21<00:03,  1.58s/it]Fetching 8 files: 100%|██████████| 8/8 [00:21<00:00,  2.69s/it]
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<03:28,  2.77it/s]Loading weights:   2%|▏         | 9/579 [00:00<00:24, 23.02it/s]Loading weights:   7%|▋         | 40/579 [00:00<00:05, 91.19it/s]Loading weights:  11%|█         | 64/579 [00:00<00:04, 127.22it/s]Loading weights:  14%|█▍        | 81/579 [00:00<00:03, 135.37it/s]Loading weights:  17%|█▋        | 99/579 [00:00<00:03, 144.97it/s]Loading weights:  20%|██        | 116/579 [00:01<00:03, 131.97it/s]Loading weights:  24%|██▍       | 141/579 [00:01<00:03, 128.23it/s]Loading weights:  30%|███       | 174/579 [00:01<00:02, 170.47it/s]Loading weights:  34%|███▎      | 194/579 [00:01<00:02, 167.41it/s]Loading weights:  37%|███▋      | 213/579 [00:01<00:02, 163.02it/s]Loading weights:  40%|███▉      | 231/579 [00:01<00:02, 164.66it/s]Loading weights:  44%|████▍     | 255/579 [00:01<00:01, 172.46it/s]Loading weights:  47%|████▋     | 273/579 [00:02<00:01, 172.20it/s]Loading weights:  51%|█████     | 293/579 [00:02<00:01, 176.27it/s]Loading weights:  54%|█████▍    | 312/579 [00:02<00:01, 177.59it/s]Loading weights:  57%|█████▋    | 330/579 [00:02<00:01, 166.07it/s]Loading weights:  61%|██████    | 351/579 [00:02<00:01, 165.01it/s]Loading weights:  64%|██████▍   | 372/579 [00:02<00:01, 174.02it/s]Loading weights:  67%|██████▋   | 390/579 [00:02<00:01, 160.21it/s]Loading weights:  71%|███████   | 410/579 [00:02<00:01, 155.81it/s]Loading weights:  75%|███████▌  | 436/579 [00:02<00:00, 179.11it/s]Loading weights:  79%|███████▊  | 455/579 [00:03<00:00, 173.74it/s]Loading weights:  82%|████████▏ | 473/579 [00:03<00:00, 168.19it/s]Loading weights:  85%|████████▍ | 492/579 [00:03<00:00, 171.83it/s]Loading weights:  88%|████████▊ | 510/579 [00:03<00:00, 161.18it/s]Loading weights:  92%|█████████▏| 531/579 [00:03<00:00, 163.31it/s]Loading weights:  95%|█████████▍| 548/579 [00:03<00:00, 163.48it/s]Loading weights:  98%|█████████▊| 565/579 [00:03<00:00, 147.16it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.29it/s]
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [36725]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     127.0.0.1:51486 - "GET /health HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:51500 - "POST /predict HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:51514 - "POST /predict HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:57718 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52790 - "POST /predict HTTP/1.1" 200 OK
-INFO:     130.211.236.75:61661 - "GET /docs HTTP/1.1" 401 Unauthorized
-INFO:     130.211.236.75:23328 - "POST /predict HTTP/1.1" 401 Unauthorized
-INFO:     130.211.236.75:23328 - "POST /predict HTTP/1.1" 200 OK
-INFO:     130.211.236.75:22835 - "POST /predict HTTP/1.1" 200 OK
-INFO:     130.211.236.75:61633 - "POST /predict HTTP/1.1" 200 OK
-Process inference-worker:
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 286, in __call__
-    self.run_single_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 44, in run_single_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:35,  6.03it/s]Loading weights:   0%|          | 2/579 [00:00<01:46,  5.44it/s]Loading weights:   2%|▏         | 14/579 [00:00<00:14, 38.17it/s]Loading weights:   6%|▋         | 37/579 [00:00<00:06, 84.11it/s]Loading weights:  11%|█         | 64/579 [00:00<00:03, 131.84it/s]Loading weights:  14%|█▎        | 79/579 [00:00<00:03, 131.45it/s]Loading weights:  17%|█▋        | 100/579 [00:00<00:03, 139.69it/s]Loading weights:  21%|██▏       | 124/579 [00:01<00:02, 162.86it/s]Loading weights:  25%|██▍       | 142/579 [00:01<00:02, 158.57it/s]Loading weights:  27%|██▋       | 159/579 [00:01<00:02, 155.06it/s]Loading weights:  30%|███       | 176/579 [00:01<00:02, 156.01it/s]Loading weights:  33%|███▎      | 192/579 [00:01<00:02, 147.09it/s]Loading weights:  38%|███▊      | 220/579 [00:01<00:02, 163.40it/s]Loading weights:  42%|████▏     | 244/579 [00:01<00:02, 164.96it/s]Loading weights:  46%|████▌     | 266/579 [00:01<00:01, 168.24it/s]Loading weights:  50%|████▉     | 288/579 [00:02<00:01, 178.87it/s]Loading weights:  53%|█████▎    | 307/579 [00:02<00:01, 169.33it/s]Loading weights:  56%|█████▌    | 325/579 [00:02<00:01, 169.58it/s]Loading weights:  59%|█████▉    | 343/579 [00:02<00:01, 168.86it/s]Loading weights:  63%|██████▎   | 362/579 [00:02<00:01, 171.86it/s]Loading weights:  66%|██████▌   | 380/579 [00:02<00:01, 169.58it/s]Loading weights:  69%|██████▉   | 400/579 [00:02<00:01, 167.41it/s]Loading weights:  73%|███████▎  | 420/579 [00:02<00:00, 172.83it/s]Loading weights:  76%|███████▌  | 438/579 [00:03<00:00, 159.51it/s]Loading weights:  79%|███████▉  | 460/579 [00:03<00:00, 159.81it/s]Loading weights:  83%|████████▎ | 480/579 [00:03<00:00, 160.17it/s]Loading weights:  87%|████████▋ | 503/579 [00:03<00:00, 175.65it/s]Loading weights:  90%|████████▉ | 521/579 [00:03<00:00, 172.23it/s]Loading weights:  93%|█████████▎| 540/579 [00:03<00:00, 174.47it/s]Loading weights:  96%|█████████▋| 558/579 [00:03<00:00, 162.99it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.22it/s]
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [85531]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     127.0.0.1:54328 - "POST /predict HTTP/1.1" 200 OK
-ERROR:    [Errno 98] Address already in use
-ERROR:    [Errno 98] Address already in use
-ERROR:    [Errno 98] Address already in use
-ERROR:    [Errno 98] Address already in use
-INFO:     127.0.0.1:54342 - "POST /predict HTTP/1.1" 200 OK
-ERROR:    [Errno 98] Address already in use
-ERROR:    [Errno 98] Address already in use
-Process inference-worker:
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 286, in __call__
-    self.run_single_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 44, in run_single_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:36,  6.01it/s]Loading weights:   0%|          | 2/579 [00:00<01:46,  5.40it/s]Loading weights:   2%|▏         | 14/579 [00:00<00:14, 37.99it/s]Loading weights:   6%|▌         | 32/579 [00:00<00:07, 70.58it/s]Loading weights:   7%|▋         | 40/579 [00:00<00:08, 65.66it/s]Loading weights:  14%|█▍        | 83/579 [00:00<00:03, 143.20it/s]Loading weights:  18%|█▊        | 103/579 [00:01<00:03, 151.10it/s]Loading weights:  22%|██▏       | 128/579 [00:01<00:02, 174.06it/s]Loading weights:  25%|██▌       | 147/579 [00:01<00:02, 164.82it/s]Loading weights:  29%|██▉       | 170/579 [00:01<00:02, 177.78it/s]Loading weights:  33%|███▎      | 189/579 [00:01<00:02, 144.37it/s]Loading weights:  36%|███▋      | 211/579 [00:01<00:02, 159.52it/s]Loading weights:  40%|███▉      | 229/579 [00:01<00:02, 137.91it/s]Loading weights:  46%|████▋     | 269/579 [00:01<00:01, 194.61it/s]Loading weights:  50%|█████     | 291/579 [00:02<00:01, 195.44it/s]Loading weights:  54%|█████▍    | 313/579 [00:02<00:01, 182.37it/s]Loading weights:  58%|█████▊    | 333/579 [00:02<00:01, 169.72it/s]Loading weights:  61%|██████    | 353/579 [00:02<00:01, 172.98it/s]Loading weights:  64%|██████▍   | 372/579 [00:02<00:01, 167.41it/s]Loading weights:  67%|██████▋   | 390/579 [00:02<00:01, 163.76it/s]Loading weights:  70%|███████   | 408/579 [00:02<00:01, 154.42it/s]Loading weights:  74%|███████▍  | 430/579 [00:02<00:00, 151.64it/s]Loading weights:  77%|███████▋  | 446/579 [00:03<00:00, 141.46it/s]Loading weights:  83%|████████▎ | 481/579 [00:03<00:00, 174.58it/s]Loading weights:  86%|████████▌ | 499/579 [00:03<00:00, 162.09it/s]Loading weights:  92%|█████████▏| 532/579 [00:03<00:00, 181.20it/s]Loading weights:  96%|█████████▌| 556/579 [00:03<00:00, 191.95it/s]Loading weights:  99%|█████████▉| 576/579 [00:03<00:00, 183.31it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.87it/s]
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [96218]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     127.0.0.1:58548 - "POST /predict HTTP/1.1" 200 OK
-INFO:     130.211.236.75:21272 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62758 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50250 - "POST /predict HTTP/1.1" 200 OK
-INFO:     130.211.236.75:64871 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62342 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50530 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58840 - "POST /predict HTTP/1.1" 200 OK
-INFO:     130.211.236.75:64132 - "POST /predict HTTP/1.1" 200 OK
-Process inference-worker:
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 286, in __call__
-    self.run_single_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 44, in run_single_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-Traceback (most recent call last):
-  File "/teamspace/studios/this_studio/hermes-lyric-server/server.py", line 139, in <module>
-    server = ls.LitServer(
-             ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 702, in __init__
-    self.litapi_connector.pre_setup()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 239, in pre_setup
-    lit_api.loop.pre_setup(lit_api)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/base.py", line 422, in pre_setup
-    raise ValueError(
-ValueError: When `stream=True` both `lit_api.predict` and
-             `lit_api.encode_response` must generate values using `yield` (can be regular or async generators).
-
-             Example:
-
-                def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        yield prediction
-
-                def encode_response(self, outputs):
-                    for output in outputs:
-                        encoded_output = ...
-                        yield encoded_output
-
-                # Or using async generators:
-                async def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        await asyncio.sleep(0.01)  # Some async work
-                        yield prediction
-             
-Traceback (most recent call last):
-  File "/teamspace/studios/this_studio/hermes-lyric-server/server.py", line 139, in <module>
-    server = ls.LitServer(
-             ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 702, in __init__
-    self.litapi_connector.pre_setup()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 239, in pre_setup
-    lit_api.loop.pre_setup(lit_api)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/base.py", line 422, in pre_setup
-    raise ValueError(
-ValueError: When `stream=True` both `lit_api.predict` and
-             `lit_api.encode_response` must generate values using `yield` (can be regular or async generators).
-
-             Example:
-
-                def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        yield prediction
-
-                def encode_response(self, outputs):
-                    for output in outputs:
-                        encoded_output = ...
-                        yield encoded_output
-
-                # Or using async generators:
-                async def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        await asyncio.sleep(0.01)  # Some async work
-                        yield prediction
-             
-Traceback (most recent call last):
-  File "/teamspace/studios/this_studio/hermes-lyric-server/server.py", line 139, in <module>
-    server = ls.LitServer(
-             ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 702, in __init__
-    self.litapi_connector.pre_setup()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 239, in pre_setup
-    lit_api.loop.pre_setup(lit_api)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/base.py", line 422, in pre_setup
-    raise ValueError(
-ValueError: When `stream=True` both `lit_api.predict` and
-             `lit_api.encode_response` must generate values using `yield` (can be regular or async generators).
-
-             Example:
-
-                def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        yield prediction
-
-                def encode_response(self, outputs):
-                    for output in outputs:
-                        encoded_output = ...
-                        yield encoded_output
-
-                # Or using async generators:
-                async def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        await asyncio.sleep(0.01)  # Some async work
-                        yield prediction
-             
-Traceback (most recent call last):
-  File "/teamspace/studios/this_studio/hermes-lyric-server/server.py", line 139, in <module>
-    server = ls.LitServer(
-             ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 702, in __init__
-    self.litapi_connector.pre_setup()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/server.py", line 239, in pre_setup
-    lit_api.loop.pre_setup(lit_api)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/base.py", line 422, in pre_setup
-    raise ValueError(
-ValueError: When `stream=True` both `lit_api.predict` and
-             `lit_api.encode_response` must generate values using `yield` (can be regular or async generators).
-
-             Example:
-
-                def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        yield prediction
-
-                def encode_response(self, outputs):
-                    for output in outputs:
-                        encoded_output = ...
-                        yield encoded_output
-
-                # Or using async generators:
-                async def predict(self, inputs):
-                    ...
-                    for i in range(max_token_length):
-                        await asyncio.sleep(0.01)  # Some async work
-                        yield prediction
-             
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:38,  5.85it/s]Loading weights:   0%|          | 2/579 [00:00<01:49,  5.29it/s]Loading weights:   0%|          | 1/579 [00:00<03:36,  2.67it/s]Loading weights:   3%|▎         | 17/579 [00:00<00:11, 48.14it/s]Loading weights:   3%|▎         | 17/579 [00:00<00:12, 44.49it/s]Loading weights:   5%|▌         | 30/579 [00:00<00:07, 72.42it/s]Loading weights:   5%|▌         | 30/579 [00:00<00:08, 66.81it/s]Loading weights:   8%|▊         | 47/579 [00:00<00:05, 91.32it/s]Loading weights:   9%|▉         | 52/579 [00:00<00:04, 107.06it/s]Loading weights:  12%|█▏        | 70/579 [00:00<00:04, 125.43it/s]Loading weights:  11%|█▏        | 66/579 [00:00<00:04, 108.04it/s]Loading weights:  15%|█▍        | 86/579 [00:00<00:03, 131.85it/s]Loading weights:  15%|█▌        | 87/579 [00:00<00:03, 127.14it/s]Loading weights:  18%|█▊        | 102/579 [00:01<00:03, 133.79it/s]Loading weights:  19%|█▉        | 112/579 [00:01<00:03, 151.09it/s]Loading weights:  20%|██        | 118/579 [00:01<00:03, 138.74it/s]Loading weights:  22%|██▏       | 129/579 [00:01<00:03, 142.22it/s]Loading weights:  23%|██▎       | 136/579 [00:01<00:03, 146.85it/s]Loading weights:  26%|██▌       | 148/579 [00:01<00:02, 149.46it/s]Loading weights:  26%|██▌       | 151/579 [00:01<00:03, 134.42it/s]Loading weights:  28%|██▊       | 164/579 [00:01<00:03, 132.24it/s]Loading weights:  28%|██▊       | 165/579 [00:01<00:03, 133.99it/s]Loading weights:  31%|███       | 178/579 [00:01<00:03, 133.05it/s]Loading weights:  31%|███       | 179/579 [00:01<00:03, 132.66it/s]Loading weights:  34%|███▎      | 194/579 [00:01<00:02, 139.70it/s]Loading weights:  34%|███▍      | 196/579 [00:01<00:02, 135.51it/s]Loading weights:  36%|███▌      | 209/579 [00:01<00:02, 136.34it/s]Loading weights:  36%|███▋      | 210/579 [00:01<00:02, 126.76it/s]Loading weights:  39%|███▉      | 226/579 [00:01<00:02, 144.02it/s]Loading weights:  40%|████      | 232/579 [00:01<00:02, 144.65it/s]Loading weights:  42%|████▏     | 244/579 [00:02<00:02, 139.50it/s]Loading weights:  43%|████▎     | 247/579 [00:02<00:02, 140.56it/s]Loading weights:  46%|████▋     | 268/579 [00:02<00:02, 153.37it/s]Loading weights:  46%|████▋     | 268/579 [00:02<00:02, 153.34it/s]Loading weights:  49%|████▉     | 285/579 [00:02<00:01, 157.65it/s]Loading weights:  49%|████▉     | 284/579 [00:02<00:01, 151.78it/s]Loading weights:  52%|█████▏    | 301/579 [00:02<00:01, 140.99it/s]Loading weights:  52%|█████▏    | 300/579 [00:02<00:02, 134.97it/s]Loading weights:  56%|█████▋    | 326/579 [00:02<00:01, 151.86it/s]Loading weights:  57%|█████▋    | 328/579 [00:02<00:01, 162.27it/s]Loading weights:  60%|█████▉    | 346/579 [00:02<00:01, 165.03it/s]Loading weights:  60%|██████    | 348/579 [00:02<00:01, 158.79it/s]Loading weights:  63%|██████▎   | 364/579 [00:02<00:01, 165.10it/s]Loading weights:  64%|██████▎   | 368/579 [00:02<00:01, 166.88it/s]Loading weights:  66%|██████▋   | 384/579 [00:02<00:01, 171.26it/s]Loading weights:  67%|██████▋   | 389/579 [00:02<00:01, 171.86it/s]Loading weights:  70%|███████   | 407/579 [00:03<00:01, 171.30it/s]Loading weights:  69%|██████▉   | 402/579 [00:03<00:01, 157.95it/s]Loading weights:  73%|███████▎  | 425/579 [00:03<00:00, 168.69it/s]Loading weights:  73%|███████▎  | 425/579 [00:03<00:00, 169.66it/s]Loading weights:  77%|███████▋  | 444/579 [00:03<00:00, 171.44it/s]Loading weights:  77%|███████▋  | 443/579 [00:03<00:00, 168.59it/s]Loading weights:  79%|███████▉  | 460/579 [00:03<00:00, 164.69it/s]Loading weights:  80%|███████▉  | 462/579 [00:03<00:00, 159.11it/s]Loading weights:  83%|████████▎ | 479/579 [00:03<00:00, 168.75it/s]Loading weights:  83%|████████▎ | 483/579 [00:03<00:00, 155.19it/s]Loading weights:  86%|████████▌ | 496/579 [00:03<00:00, 164.54it/s]Loading weights:  87%|████████▋ | 506/579 [00:03<00:00, 171.09it/s]Loading weights:  89%|████████▉ | 514/579 [00:03<00:00, 166.54it/s]Loading weights:  91%|█████████ | 524/579 [00:03<00:00, 169.21it/s]Loading weights:  92%|█████████▏| 531/579 [00:03<00:00, 163.17it/s]Loading weights:  94%|█████████▍| 543/579 [00:03<00:00, 171.64it/s]Loading weights:  95%|█████████▍| 550/579 [00:03<00:00, 168.41it/s]Loading weights:  97%|█████████▋| 561/579 [00:03<00:00, 164.54it/s]Loading weights:  98%|█████████▊| 568/579 [00:04<00:00, 162.00it/s]Loading weights: 100%|██████████| 579/579 [00:04<00:00, 142.63it/s]
-Loading weights: 100%|██████████| 579/579 [00:04<00:00, 142.15it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [132581]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     127.0.0.1:50516 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63642 - "POST /predict_stream HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51134 - "POST /predict_stream HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51142 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51156 - "POST /predict_stream HTTP/1.1" 200 OK
-Process inference-worker:
-Process inference-worker:
-Traceback (most recent call last):
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 286, in __call__
-    self.run_single_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/streaming_loops.py", line 272, in __call__
-    self.run_streaming_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 44, in run_single_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/streaming_loops.py", line 44, in run_streaming_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-EOFError
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<02:07,  4.52it/s]Loading weights:   0%|          | 1/579 [00:00<02:08,  4.50it/s]Loading weights:   0%|          | 2/579 [00:00<02:24,  3.99it/s]Loading weights:   0%|          | 2/579 [00:00<02:24,  4.00it/s]Loading weights:   3%|▎         | 16/579 [00:00<00:15, 36.48it/s]Loading weights:   3%|▎         | 15/579 [00:00<00:17, 32.64it/s]Loading weights:   5%|▌         | 30/579 [00:00<00:08, 62.67it/s]Loading weights:   7%|▋         | 39/579 [00:00<00:06, 83.92it/s]Loading weights:   8%|▊         | 47/579 [00:00<00:06, 82.60it/s]Loading weights:   9%|▉         | 52/579 [00:00<00:06, 86.59it/s]Loading weights:  12%|█▏        | 68/579 [00:00<00:04, 115.06it/s]Loading weights:  13%|█▎        | 76/579 [00:00<00:04, 119.44it/s]Loading weights:  15%|█▍        | 85/579 [00:01<00:04, 116.18it/s]Loading weights:  16%|█▌        | 91/579 [00:01<00:03, 123.96it/s]Loading weights:  19%|█▉        | 109/579 [00:01<00:03, 147.23it/s]Loading weights:  19%|█▉        | 112/579 [00:01<00:03, 126.11it/s]Loading weights:  22%|██▏       | 126/579 [00:01<00:03, 136.47it/s]Loading weights:  23%|██▎       | 132/579 [00:01<00:03, 135.48it/s]Loading weights:  25%|██▌       | 147/579 [00:01<00:02, 144.28it/s]Loading weights:  26%|██▌       | 150/579 [00:01<00:02, 144.51it/s]Loading weights:  29%|██▊       | 166/579 [00:01<00:02, 154.54it/s]Loading weights:  29%|██▉       | 168/579 [00:01<00:02, 143.43it/s]Loading weights:  32%|███▏      | 183/579 [00:01<00:02, 155.80it/s]Loading weights:  33%|███▎      | 190/579 [00:01<00:02, 161.91it/s]Loading weights:  35%|███▍      | 200/579 [00:01<00:02, 152.86it/s]Loading weights:  36%|███▌      | 207/579 [00:01<00:02, 141.35it/s]Loading weights:  38%|███▊      | 220/579 [00:01<00:02, 163.38it/s]Loading weights:  41%|████      | 237/579 [00:02<00:02, 160.34it/s]Loading weights:  39%|███▊      | 224/579 [00:02<00:02, 132.42it/s]Loading weights:  44%|████▍     | 255/579 [00:02<00:02, 158.33it/s]Loading weights:  44%|████▍     | 255/579 [00:02<00:02, 141.41it/s]Loading weights:  48%|████▊     | 280/579 [00:02<00:01, 154.09it/s]Loading weights:  48%|████▊     | 278/579 [00:02<00:01, 156.01it/s]Loading weights:  51%|█████     | 296/579 [00:02<00:01, 153.66it/s]Loading weights:  52%|█████▏    | 303/579 [00:02<00:01, 158.85it/s]Loading weights:  55%|█████▍    | 316/579 [00:02<00:01, 149.02it/s]Loading weights:  57%|█████▋    | 328/579 [00:02<00:01, 173.64it/s]Loading weights:  59%|█████▊    | 340/579 [00:02<00:01, 155.08it/s]Loading weights:  60%|█████▉    | 346/579 [00:02<00:01, 168.35it/s]Loading weights:  62%|██████▏   | 358/579 [00:02<00:01, 148.01it/s]Loading weights:  63%|██████▎   | 364/579 [00:02<00:01, 159.25it/s]Loading weights:  65%|██████▌   | 378/579 [00:02<00:01, 158.96it/s]Loading weights:  66%|██████▌   | 381/579 [00:02<00:01, 159.47it/s]Loading weights:  69%|██████▊   | 398/579 [00:03<00:01, 161.69it/s]Loading weights:  69%|██████▉   | 400/579 [00:03<00:01, 167.12it/s]Loading weights:  72%|███████▏  | 415/579 [00:03<00:01, 151.09it/s]Loading weights:  72%|███████▏  | 417/579 [00:03<00:01, 160.26it/s]Loading weights:  75%|███████▍  | 434/579 [00:03<00:00, 162.65it/s]Loading weights:  75%|███████▌  | 436/579 [00:03<00:00, 163.37it/s]Loading weights:  78%|███████▊  | 451/579 [00:03<00:00, 160.67it/s]Loading weights:  78%|███████▊  | 453/579 [00:03<00:00, 157.68it/s]Loading weights:  81%|████████  | 468/579 [00:03<00:00, 152.17it/s]Loading weights:  81%|████████  | 470/579 [00:03<00:00, 154.09it/s]Loading weights:  85%|████████▍ | 490/579 [00:03<00:00, 167.95it/s]Loading weights:  84%|████████▍ | 487/579 [00:03<00:00, 153.05it/s]Loading weights:  88%|████████▊ | 509/579 [00:03<00:00, 165.21it/s]Loading weights:  88%|████████▊ | 508/579 [00:03<00:00, 146.11it/s]Loading weights:  91%|█████████ | 528/579 [00:03<00:00, 168.84it/s]Loading weights:  91%|█████████▏| 529/579 [00:03<00:00, 155.15it/s]Loading weights:  94%|█████████▍| 545/579 [00:03<00:00, 160.17it/s]Loading weights:  95%|█████████▍| 549/579 [00:04<00:00, 165.58it/s]Loading weights:  97%|█████████▋| 562/579 [00:04<00:00, 158.74it/s]Loading weights:  98%|█████████▊| 567/579 [00:04<00:00, 145.87it/s]Loading weights: 100%|██████████| 579/579 [00:04<00:00, 138.40it/s]
-Loading weights: 100%|██████████| 579/579 [00:04<00:00, 138.31it/s]
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [155534]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     127.0.0.1:50056 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50062 - "POST /predict_stream HTTP/1.1" 200 OK
-Process inference-worker:
-Process inference-worker:
-Traceback (most recent call last):
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 286, in __call__
-    self.run_single_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/streaming_loops.py", line 272, in __call__
-    self.run_streaming_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 44, in run_single_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/streaming_loops.py", line 44, in run_streaming_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-EOFError
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [180925]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-[kudbee] loading model: Qwen/Qwen2.5-14B-Instruct
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:33,  6.19it/s]Loading weights:   0%|          | 2/579 [00:00<01:44,  5.51it/s]Loading weights:   2%|▏         | 10/579 [00:00<00:20, 28.08it/s]Loading weights:   6%|▌         | 32/579 [00:00<00:06, 85.97it/s]Loading weights:   7%|▋         | 43/579 [00:00<00:06, 85.87it/s]Loading weights:  13%|█▎        | 76/579 [00:00<00:03, 152.99it/s]Loading weights:  16%|█▌        | 94/579 [00:00<00:03, 153.27it/s]Loading weights:  19%|█▉        | 112/579 [00:01<00:03, 146.85it/s]Loading weights:  23%|██▎       | 136/579 [00:01<00:02, 151.13it/s]Loading weights:  27%|██▋       | 158/579 [00:01<00:02, 155.55it/s]Loading weights:  32%|███▏      | 184/579 [00:01<00:02, 175.55it/s]Loading weights:  35%|███▌      | 203/579 [00:01<00:02, 171.50it/s]Loading weights:  38%|███▊      | 221/579 [00:01<00:02, 142.41it/s]Loading weights:  43%|████▎     | 250/579 [00:01<00:01, 176.75it/s]Loading weights:  47%|████▋     | 270/579 [00:01<00:01, 168.07it/s]Loading weights:  50%|█████     | 290/579 [00:02<00:01, 165.97it/s]Loading weights:  54%|█████▍    | 312/579 [00:02<00:01, 155.89it/s]Loading weights:  58%|█████▊    | 336/579 [00:02<00:01, 165.98it/s]Loading weights:  61%|██████▏   | 356/579 [00:02<00:01, 173.18it/s]Loading weights:  65%|██████▍   | 374/579 [00:02<00:01, 170.54it/s]Loading weights:  68%|██████▊   | 396/579 [00:02<00:01, 181.18it/s]Loading weights:  72%|███████▏  | 415/579 [00:02<00:00, 170.75it/s]Loading weights:  75%|███████▌  | 435/579 [00:02<00:00, 175.38it/s]Loading weights:  78%|███████▊  | 453/579 [00:03<00:00, 172.53it/s]Loading weights:  82%|████████▏ | 472/579 [00:03<00:00, 174.57it/s]Loading weights:  85%|████████▍ | 490/579 [00:03<00:00, 168.82it/s]Loading weights:  88%|████████▊ | 509/579 [00:03<00:00, 163.18it/s]Loading weights:  91%|█████████ | 526/579 [00:03<00:00, 158.11it/s]Loading weights:  94%|█████████▎| 542/579 [00:03<00:00, 151.89it/s]Loading weights:  98%|█████████▊| 569/579 [00:03<00:00, 176.06it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.77it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-14B-Instruct
-INFO:     127.0.0.1:58906 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53824 - "POST /predict HTTP/1.1" 200 OK
-[kudbee] swapping model: Qwen/Qwen2.5-14B-Instruct -> Qwen/Qwen2.5-Coder-14B-Instruct
-[kudbee] loading model: Qwen/Qwen2.5-Coder-14B-Instruct
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:21<01:47, 21.53s/it]Fetching 6 files: 100%|██████████| 6/6 [00:21<00:00,  3.60s/it]
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:36,  6.00it/s]Loading weights:   0%|          | 2/579 [00:00<01:46,  5.43it/s]Loading weights:   2%|▏         | 9/579 [00:00<00:22, 25.64it/s]Loading weights:   6%|▌         | 34/579 [00:00<00:05, 93.61it/s]Loading weights:   9%|▉         | 53/579 [00:00<00:04, 116.66it/s]Loading weights:  12%|█▏        | 67/579 [00:00<00:04, 104.76it/s]Loading weights:  16%|█▌        | 93/579 [00:00<00:03, 136.94it/s]Loading weights:  20%|██        | 118/579 [00:01<00:02, 163.69it/s]Loading weights:  23%|██▎       | 136/579 [00:01<00:02, 157.42it/s]Loading weights:  26%|██▋       | 153/579 [00:01<00:03, 128.44it/s]Loading weights:  31%|███       | 178/579 [00:01<00:02, 154.81it/s]Loading weights:  36%|███▌      | 207/579 [00:01<00:02, 184.26it/s]Loading weights:  39%|███▉      | 228/579 [00:01<00:02, 164.76it/s]Loading weights:  43%|████▎     | 249/579 [00:01<00:02, 159.69it/s]Loading weights:  47%|████▋     | 271/579 [00:02<00:01, 158.18it/s]Loading weights:  51%|█████▏    | 297/579 [00:02<00:01, 165.58it/s]Loading weights:  56%|█████▌    | 325/579 [00:02<00:01, 174.68it/s]Loading weights:  60%|██████    | 350/579 [00:02<00:01, 174.91it/s]Loading weights:  65%|██████▍   | 376/579 [00:02<00:01, 191.75it/s]Loading weights:  68%|██████▊   | 396/579 [00:02<00:01, 182.89it/s]Loading weights:  72%|███████▏  | 415/579 [00:02<00:00, 172.27it/s]Loading weights:  75%|███████▍  | 434/579 [00:02<00:00, 174.35it/s]Loading weights:  78%|███████▊  | 452/579 [00:03<00:00, 168.56it/s]Loading weights:  81%|████████  | 469/579 [00:03<00:00, 162.18it/s]Loading weights:  85%|████████▍ | 492/579 [00:03<00:00, 178.17it/s]Loading weights:  88%|████████▊ | 511/579 [00:03<00:00, 168.73it/s]Loading weights:  92%|█████████▏| 532/579 [00:03<00:00, 168.91it/s]Loading weights:  95%|█████████▌| 552/579 [00:03<00:00, 158.97it/s]Loading weights:  99%|█████████▉| 576/579 [00:03<00:00, 177.14it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.89it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-Coder-14B-Instruct
-INFO:     127.0.0.1:50832 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59516 - "POST /predict_stream HTTP/1.1" 200 OK
-[kudbee] loading model: Qwen/Qwen2.5-14B-Instruct
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:48,  5.32it/s]Loading weights:   0%|          | 2/579 [00:00<01:58,  4.86it/s]Loading weights:   3%|▎         | 16/579 [00:00<00:13, 41.99it/s]Loading weights:   6%|▌         | 34/579 [00:00<00:06, 79.53it/s]Loading weights:   8%|▊         | 46/579 [00:00<00:05, 90.38it/s]Loading weights:  11%|█         | 64/579 [00:00<00:04, 111.57it/s]Loading weights:  13%|█▎        | 78/579 [00:00<00:04, 114.89it/s]Loading weights:  16%|█▌        | 94/579 [00:01<00:03, 123.52it/s]Loading weights:  19%|█▉        | 112/579 [00:01<00:03, 138.88it/s]Loading weights:  22%|██▏       | 127/579 [00:01<00:03, 135.65it/s]Loading weights:  26%|██▌       | 148/579 [00:01<00:03, 142.25it/s]Loading weights:  29%|██▉       | 167/579 [00:01<00:02, 154.96it/s]Loading weights:  32%|███▏      | 184/579 [00:01<00:02, 143.75it/s]Loading weights:  34%|███▍      | 199/579 [00:01<00:02, 141.44it/s]Loading weights:  38%|███▊      | 218/579 [00:01<00:02, 154.12it/s]Loading weights:  40%|████      | 234/579 [00:02<00:02, 140.24it/s]Loading weights:  44%|████▍     | 256/579 [00:02<00:02, 153.31it/s]Loading weights:  47%|████▋     | 272/579 [00:02<00:02, 144.12it/s]Loading weights:  50%|████▉     | 288/579 [00:02<00:01, 147.73it/s]Loading weights:  53%|█████▎    | 305/579 [00:02<00:01, 148.04it/s]Loading weights:  55%|█████▌    | 320/579 [00:02<00:01, 147.81it/s]Loading weights:  58%|█████▊    | 335/579 [00:02<00:01, 145.75it/s]Loading weights:  61%|██████    | 352/579 [00:02<00:01, 137.34it/s]Loading weights:  65%|██████▍   | 376/579 [00:02<00:01, 157.94it/s]Loading weights:  68%|██████▊   | 392/579 [00:03<00:01, 153.33it/s]Loading weights:  71%|███████   | 410/579 [00:03<00:01, 159.97it/s]Loading weights:  74%|███████▎  | 427/579 [00:03<00:01, 144.55it/s]Loading weights:  77%|███████▋  | 448/579 [00:03<00:00, 154.94it/s]Loading weights:  80%|████████  | 464/579 [00:03<00:00, 141.88it/s]Loading weights:  83%|████████▎ | 480/579 [00:03<00:00, 145.31it/s]Loading weights:  86%|████████▌ | 496/579 [00:03<00:00, 141.60it/s]Loading weights:  89%|████████▊ | 513/579 [00:03<00:00, 148.80it/s]Loading weights:  91%|█████████▏| 529/579 [00:03<00:00, 150.77it/s]Loading weights:  94%|█████████▍| 545/579 [00:04<00:00, 141.84it/s]Loading weights:  97%|█████████▋| 562/579 [00:04<00:00, 149.38it/s]Loading weights: 100%|██████████| 579/579 [00:04<00:00, 134.82it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-14B-Instruct
-[kudbee] swapping model: Qwen/Qwen2.5-Coder-14B-Instruct -> Qwen/Qwen2.5-14B-Instruct
-[kudbee] loading model: Qwen/Qwen2.5-14B-Instruct
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<03:28,  2.77it/s]Loading weights:   2%|▏         | 14/579 [00:00<00:15, 36.13it/s]Loading weights:   7%|▋         | 38/579 [00:00<00:05, 90.28it/s]Loading weights:   9%|▉         | 52/579 [00:00<00:05, 101.74it/s]Loading weights:  13%|█▎        | 76/579 [00:00<00:03, 137.86it/s]Loading weights:  16%|█▌        | 93/579 [00:00<00:03, 142.78it/s]Loading weights:  19%|█▉        | 112/579 [00:01<00:03, 153.90it/s]Loading weights:  22%|██▏       | 129/579 [00:01<00:02, 154.94it/s]Loading weights:  26%|██▌       | 148/579 [00:01<00:02, 154.83it/s]Loading weights:  29%|██▉       | 167/579 [00:01<00:02, 157.13it/s]Loading weights:  32%|███▏      | 186/579 [00:01<00:02, 159.45it/s]Loading weights:  35%|███▌      | 203/579 [00:01<00:02, 145.01it/s]Loading weights:  38%|███▊      | 218/579 [00:01<00:02, 135.60it/s]Loading weights:  44%|████▎     | 252/579 [00:01<00:01, 187.33it/s]Loading weights:  47%|████▋     | 272/579 [00:01<00:01, 176.68it/s]Loading weights:  50%|█████     | 292/579 [00:02<00:01, 178.27it/s]Loading weights:  54%|█████▎    | 311/579 [00:02<00:01, 173.90it/s]Loading weights:  57%|█████▋    | 329/579 [00:02<00:01, 158.12it/s]Loading weights:  60%|██████    | 348/579 [00:02<00:01, 159.62it/s]Loading weights:  64%|██████▍   | 372/579 [00:02<00:01, 178.75it/s]Loading weights:  68%|██████▊   | 391/579 [00:02<00:01, 169.69it/s]Loading weights:  71%|███████   | 411/579 [00:02<00:00, 175.53it/s]Loading weights:  74%|███████▍  | 429/579 [00:02<00:00, 166.20it/s]Loading weights:  77%|███████▋  | 446/579 [00:03<00:00, 163.34it/s]Loading weights:  81%|████████  | 468/579 [00:03<00:00, 176.23it/s]Loading weights:  84%|████████▍ | 486/579 [00:03<00:00, 164.79it/s]Loading weights:  87%|████████▋ | 503/579 [00:03<00:00, 163.59it/s]Loading weights:  90%|████████▉ | 521/579 [00:03<00:00, 164.58it/s]Loading weights:  94%|█████████▍| 544/579 [00:03<00:00, 171.42it/s]Loading weights:  97%|█████████▋| 562/579 [00:03<00:00, 165.69it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.75it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-14B-Instruct
-INFO:     127.0.0.1:50428 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59782 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61458 - "POST /predict_stream HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65184 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51898 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58432 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58440 - "GET /health HTTP/1.1" 401 Unauthorized
-Process inference-worker:
-Process inference-worker:
-Traceback (most recent call last):
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
-    self.run()
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/loops.py", line 94, in inference_worker
-    loop(
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/streaming_loops.py", line 272, in __call__
-    self.run_streaming_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 286, in __call__
-    self.run_single_loop(lit_api, request_queue, transport, callback_runner)
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/streaming_loops.py", line 44, in run_streaming_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 44, in run_single_loop
-    request_data = request_queue.get(timeout=1.0)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "<string>", line 2, in get
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-EOFError
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-Swagger UI is available at http://0.0.0.0:8000/docs
-INFO:     Started server process [259601]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     127.0.0.1:58288 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58302 - "POST /predict HTTP/1.1" 401 Unauthorized
-[kudbee] loading model: Qwen/Qwen2.5-14B-Instruct
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<03:53,  2.48it/s]Loading weights:   4%|▍         | 24/579 [00:00<00:09, 58.19it/s]Loading weights:   7%|▋         | 40/579 [00:00<00:06, 83.06it/s]Loading weights:  11%|█         | 64/579 [00:00<00:04, 112.16it/s]Loading weights:  14%|█▎        | 79/579 [00:00<00:04, 117.48it/s]Loading weights:  17%|█▋        | 101/579 [00:00<00:03, 144.08it/s]Loading weights:  21%|██        | 122/579 [00:01<00:02, 158.64it/s]Loading weights:  24%|██▍       | 140/579 [00:01<00:02, 154.28it/s]Loading weights:  27%|██▋       | 157/579 [00:01<00:02, 142.93it/s]Loading weights:  30%|███       | 174/579 [00:01<00:02, 146.12it/s]Loading weights:  35%|███▌      | 204/579 [00:01<00:02, 184.63it/s]Loading weights:  39%|███▊      | 224/579 [00:01<00:02, 176.13it/s]Loading weights:  42%|████▏     | 244/579 [00:01<00:01, 171.74it/s]Loading weights:  46%|████▌     | 264/579 [00:01<00:01, 175.93it/s]Loading weights:  49%|████▊     | 282/579 [00:02<00:01, 165.75it/s]Loading weights:  53%|█████▎    | 304/579 [00:02<00:01, 162.69it/s]Loading weights:  57%|█████▋    | 328/579 [00:02<00:01, 162.46it/s]Loading weights:  60%|█████▉    | 345/579 [00:02<00:01, 151.87it/s]Loading weights:  65%|██████▍   | 376/579 [00:02<00:01, 187.50it/s]Loading weights:  68%|██████▊   | 396/579 [00:02<00:01, 158.75it/s]Loading weights:  72%|███████▏  | 415/579 [00:02<00:01, 153.29it/s]Loading weights:  77%|███████▋  | 446/579 [00:03<00:00, 177.17it/s]Loading weights:  80%|████████  | 465/579 [00:03<00:00, 141.68it/s]Loading weights:  87%|████████▋ | 504/579 [00:03<00:00, 192.08it/s]Loading weights:  91%|█████████ | 526/579 [00:03<00:00, 184.05it/s]Loading weights:  94%|█████████▍| 547/579 [00:03<00:00, 176.39it/s]Loading weights:  98%|█████████▊| 566/579 [00:03<00:00, 177.40it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 153.15it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-14B-Instruct
-INFO:     127.0.0.1:58304 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53538 - "POST /predict_stream HTTP/1.1" 200 OK
-[kudbee] loading model: Qwen/Qwen2.5-Coder-14B-Instruct
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:34,  6.13it/s]Loading weights:   0%|          | 2/579 [00:00<01:45,  5.45it/s]Loading weights:   3%|▎         | 15/579 [00:00<00:13, 43.34it/s]Loading weights:   6%|▌         | 36/579 [00:00<00:05, 92.73it/s]Loading weights:   9%|▉         | 52/579 [00:00<00:04, 109.66it/s]Loading weights:  11%|█▏        | 66/579 [00:00<00:04, 116.19it/s]Loading weights:  14%|█▍        | 82/579 [00:00<00:03, 125.82it/s]Loading weights:  18%|█▊        | 103/579 [00:01<00:03, 148.98it/s]Loading weights:  21%|██        | 120/579 [00:01<00:03, 150.42it/s]Loading weights:  24%|██▍       | 138/579 [00:01<00:02, 156.97it/s]Loading weights:  27%|██▋       | 155/579 [00:01<00:02, 156.82it/s]Loading weights:  30%|███       | 175/579 [00:01<00:02, 167.93it/s]Loading weights:  33%|███▎      | 193/579 [00:01<00:02, 167.02it/s]Loading weights:  36%|███▋      | 210/579 [00:01<00:02, 129.16it/s]Loading weights:  43%|████▎     | 248/579 [00:01<00:01, 184.51it/s]Loading weights:  46%|████▋     | 269/579 [00:01<00:01, 187.88it/s]Loading weights:  50%|█████     | 290/579 [00:02<00:01, 171.17it/s]Loading weights:  53%|█████▎    | 309/579 [00:02<00:01, 157.44it/s]Loading weights:  58%|█████▊    | 333/579 [00:02<00:01, 173.58it/s]Loading weights:  61%|██████    | 354/579 [00:02<00:01, 152.93it/s]Loading weights:  66%|██████▋   | 384/579 [00:02<00:01, 184.64it/s]Loading weights:  70%|██████▉   | 404/579 [00:02<00:00, 181.96it/s]Loading weights:  73%|███████▎  | 424/579 [00:02<00:00, 179.65it/s]Loading weights:  77%|███████▋  | 443/579 [00:03<00:00, 160.36it/s]Loading weights:  81%|████████  | 468/579 [00:03<00:00, 176.82it/s]Loading weights:  84%|████████▍ | 487/579 [00:03<00:00, 176.86it/s]Loading weights:  87%|████████▋ | 506/579 [00:03<00:00, 161.72it/s]Loading weights:  91%|█████████ | 527/579 [00:03<00:00, 163.66it/s]Loading weights:  94%|█████████▍| 547/579 [00:03<00:00, 170.96it/s]Loading weights:  98%|█████████▊| 568/579 [00:03<00:00, 172.89it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 153.58it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-Coder-14B-Instruct
-INFO:     127.0.0.1:63496 - "POST /predict_stream HTTP/1.1" 200 OK
-[kudbee] swapping model: Qwen/Qwen2.5-Coder-14B-Instruct -> Qwen/Qwen2.5-14B-Instruct
-[kudbee] loading model: Qwen/Qwen2.5-14B-Instruct
-Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:33,  6.16it/s]Loading weights:   0%|          | 2/579 [00:00<01:48,  5.34it/s]Loading weights:   1%|          | 6/579 [00:00<00:36, 15.65it/s]Loading weights:   6%|▌         | 36/579 [00:00<00:05, 100.03it/s]Loading weights:   8%|▊         | 49/579 [00:00<00:05, 100.72it/s]Loading weights:  11%|█         | 61/579 [00:00<00:05, 94.98it/s] Loading weights:  16%|█▌        | 93/579 [00:00<00:03, 145.04it/s]Loading weights:  21%|██        | 120/579 [00:01<00:02, 175.40it/s]Loading weights:  24%|██▍       | 139/579 [00:01<00:02, 160.41it/s]Loading weights:  28%|██▊       | 161/579 [00:01<00:02, 172.21it/s]Loading weights:  31%|███       | 180/579 [00:01<00:02, 158.55it/s]Loading weights:  34%|███▍      | 199/579 [00:01<00:02, 151.81it/s]Loading weights:  39%|███▉      | 226/579 [00:01<00:02, 167.93it/s]Loading weights:  42%|████▏     | 246/579 [00:01<00:02, 152.91it/s]Loading weights:  47%|████▋     | 274/579 [00:02<00:01, 180.95it/s]Loading weights:  51%|█████     | 294/579 [00:02<00:01, 174.01it/s]Loading weights:  55%|█████▍    | 316/579 [00:02<00:01, 174.77it/s]Loading weights:  58%|█████▊    | 336/579 [00:02<00:01, 179.22it/s]Loading weights:  61%|██████▏   | 355/579 [00:02<00:01, 164.23it/s]Loading weights:  64%|██████▍   | 373/579 [00:02<00:01, 163.98it/s]Loading weights:  68%|██████▊   | 396/579 [00:02<00:01, 178.48it/s]Loading weights:  72%|███████▏  | 415/579 [00:02<00:00, 165.62it/s]Loading weights:  75%|███████▍  | 432/579 [00:02<00:00, 161.54it/s]Loading weights:  78%|███████▊  | 454/579 [00:03<00:00, 174.63it/s]Loading weights:  82%|████████▏ | 472/579 [00:03<00:00, 157.67it/s]Loading weights:  85%|████████▌ | 494/579 [00:03<00:00, 153.85it/s]Loading weights:  90%|████████▉ | 520/579 [00:03<00:00, 168.87it/s]Loading weights:  94%|█████████▍| 543/579 [00:03<00:00, 166.24it/s]Loading weights:  98%|█████████▊| 568/579 [00:03<00:00, 175.77it/s]Loading weights: 100%|██████████| 579/579 [00:03<00:00, 152.39it/s]
-[kudbee] resident model is now: Qwen/Qwen2.5-14B-Instruct
-INFO:     127.0.0.1:63498 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51574 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63792 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54602 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54138 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52588 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50056 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60264 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55138 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57134 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51086 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60960 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50844 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55888 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51032 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55926 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52868 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63394 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57658 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50370 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50444 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60966 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55276 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54340 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62884 - "GET /health HTTP/1.1" 200 OK
-2026-07-04 00:31:23,615 - inference-worker[259178] - litserve.loops.simple_loops - ERROR - simple_loops.py:122 - LitAPI ran into an error while processing the request uid=2180da80-fd74-4e0d-904c-6922f44e35ef.
-Please check the error trace for more details.
-Traceback (most recent call last):
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/simple_loops.py", line 80, in run_single_loop
-    x = _inject_context(
-        ^^^^^^^^^^^^^^^^
-  File "/home/zeus/miniconda3/envs/cloudspace/lib/python3.12/site-packages/litserve/loops/base.py", line 48, in _inject_context
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/teamspace/studios/this_studio/hermes-lyric-server/server.py", line 138, in decode_request
-    return _decode(request)
-           ^^^^^^^^^^^^^^^^
-  File "/teamspace/studios/this_studio/hermes-lyric-server/server.py", line 124, in _decode
-    raise ValueError("missing or empty 'prompt' field")
-ValueError: missing or empty 'prompt' field
-2026-07-04 00:31:23,616 - LitServer-0[259601] - litserve.server - ERROR - server.py:351 - Error while handling request: missing or empty 'prompt' field
-INFO:     127.0.0.1:58554 - "POST /predict HTTP/1.1" 500 Internal Server Error
-INFO:     130.211.236.75:24114 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58566 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57110 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54002 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53186 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53228 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63290 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52696 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55504 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59418 - "GET /health HTTP/1.1" 200 OK
-INFO:     130.211.236.75:64485 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60506 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59036 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59050 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62680 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59208 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62814 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60678 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58228 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60752 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64504 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58412 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61852 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60366 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62220 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60154 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51820 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58412 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54150 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53780 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62104 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55314 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50846 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55872 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61494 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63390 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52092 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61086 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57686 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62946 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57830 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53812 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52026 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55608 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56256 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55760 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54954 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51932 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65178 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58116 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61012 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51894 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57748 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59394 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52748 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56762 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56732 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61356 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63896 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62012 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52092 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65092 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58976 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52372 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51636 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53908 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55332 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62092 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61424 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54134 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63562 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64004 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51090 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53954 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62044 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64904 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54308 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60964 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52172 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56226 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55908 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64106 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60728 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59676 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60944 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62258 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54476 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62606 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58594 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57668 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63224 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64838 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57344 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64136 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63472 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55148 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53038 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52080 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58412 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52616 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50582 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52078 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62152 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60326 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50930 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64626 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51404 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63998 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60364 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51190 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53426 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64206 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50092 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61032 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57226 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52158 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57024 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54966 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54348 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59822 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52398 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65332 - "GET /health HTTP/1.1" 200 OK
-INFO:     130.211.236.75:64489 - "GET / HTTP/1.1" 401 Unauthorized
-INFO:     130.211.236.75:64489 - "GET / HTTP/1.1" 401 Unauthorized
-INFO:     127.0.0.1:50966 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58796 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54030 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53652 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55702 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50870 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54318 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65084 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59286 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52054 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64794 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54808 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59796 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62230 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55020 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54394 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53846 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58778 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60354 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62170 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55020 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63520 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62722 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51556 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64480 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57286 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57078 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53768 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50224 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54862 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53318 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59140 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62778 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57420 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56574 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50370 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53540 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60280 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59294 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64582 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50602 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58394 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56100 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62996 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62568 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63200 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63864 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63764 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63804 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53182 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63018 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54532 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50172 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50698 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64656 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63936 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59196 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55064 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59782 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53180 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64254 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60206 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58976 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63264 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54248 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62996 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64504 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61184 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64494 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61070 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50602 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54654 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58812 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52864 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64894 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63678 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55484 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65118 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65166 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63030 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57220 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59164 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53198 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57448 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51150 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53386 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51716 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64490 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61356 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62886 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50468 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59512 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55206 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65200 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50022 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59688 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65352 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54046 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65408 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57140 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50576 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58200 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52378 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62826 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58600 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54472 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62324 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61156 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63280 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61260 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52630 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62968 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56742 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61120 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51892 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59888 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58100 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60094 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52756 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61846 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55924 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65400 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51362 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52406 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64130 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52720 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62172 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63402 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63464 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65102 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65224 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63036 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51128 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50026 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57484 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60478 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61830 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57024 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50366 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52964 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58326 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60610 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58294 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62498 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55214 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58328 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52884 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54682 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61318 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54748 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61706 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:61176 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56758 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53634 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55630 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51838 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53906 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52846 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59148 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64662 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50564 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57898 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55846 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53028 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58518 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51458 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51420 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54400 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63932 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64564 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57174 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52780 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58648 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56224 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54172 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60316 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53274 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54958 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60404 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58544 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60186 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63766 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52326 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60938 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54502 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62236 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53418 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64484 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:58796 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56034 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57876 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50980 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55970 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57094 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:53760 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:63846 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57334 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:56844 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:54568 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57126 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60830 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59172 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62996 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64694 - "GET /health HTTP/1.1" 200 OK
-INFO:     130.211.236.75:63657 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55482 - "GET /health HTTP/1.1" 200 OK
