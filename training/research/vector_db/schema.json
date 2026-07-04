@@ -1,0 +1,518 @@
+{
+  "version": "2.0",
+  "created_at": "2026-07-04T00:00:00Z",
+  "schema_type": "multi-modal vector database",
+  "purpose": "Central nervous system for HERMES lyric diffusion — integrates 8 research teams' findings via semantic/phonetic/structural vectors",
+
+  "node_types": {
+    "Finding": {
+      "id": "string (format: {team}#{uuid7})",
+      "text": "string (finding statement, 50-500 chars)",
+      "domain": "string (enum: phonetic|semantic|structural|lexicon|archetype|ethical|decision|geometric)",
+      "team": "string (enum: pattern-linguists|semantic-cartographers|phonetic-embeddors|style-archeologists|decision-cartographers|latent-geometers|values-stewards|librarian)",
+      "confidence": "float (0.0-1.0, base confidence from research team)",
+      "confidence_calibrated": "float (0.0-1.0, adjusted post-contradiction-detection)",
+      "corpus_size": "integer (how many examples backed this finding)",
+      "evidence": [
+        {
+          "type": "string (example|pattern|exception|metric|quote)",
+          "value": "string (concrete evidence)",
+          "weight": "float (0.1-1.0, importance in confidence calc)"
+        }
+      ],
+      "embeddings": {
+        "semantic_384d": "float[384] (theme/meaning via sentence-transformers)",
+        "phonetic_96d": "float[96] (sound patterns via custom phonetic encoder)",
+        "structural_64d": "float[64] (patterns/meter via compressed patterns)"
+      },
+      "hermes_routes": [
+        {
+          "brain_region": "string (beliefs|memory|personas|patternPacks|occasionPacks|crossroads|lexicon|roadmap)",
+          "mapping_type": "string (enum: direct_insert|merge_cluster|extend_pattern|constrain_output|inform_decision)",
+          "confidence": "float (0.0-1.0, how well this finding applies)",
+          "key_path": "string (JSONPath to target property in HERMES brain file)"
+        }
+      ],
+      "metadata": {
+        "ingestion_timestamp": "ISO8601",
+        "ingestion_run_id": "uuid7",
+        "last_updated": "ISO8601",
+        "verification_status": "string (enum: pending_audit|quality_failed|pending_hermes_mapping|integrated|archived)",
+        "quality_issues": ["string"],
+        "audit_trail": [
+          {
+            "timestamp": "ISO8601",
+            "actor": "string (librarian|fact-checker|senior-editor|model-qa)",
+            "action": "string (enum: created|modified|flagged|resolved|integrated)",
+            "notes": "string"
+          }
+        ]
+      }
+    },
+
+    "Vocabulary": {
+      "id": "string (uuid7)",
+      "word": "string (unique)",
+      "part_of_speech": "string (noun|verb|adjective|etc)",
+      "embeddings": {
+        "phonetic_96d": "float[96] (sound pattern)",
+        "semantic_384d": "float[384] (meaning)",
+        "emotional_valence": "float (-1.0 to 1.0)"
+      },
+      "rhyme_family": "string (e.g., 'day-way-say')",
+      "frequency_class": "string (enum: core|common|archaic|slang|technical)",
+      "constraints": [
+        {
+          "type": "string (enum: banned|sensitive|euphemism|persona_restricted)",
+          "reason": "string",
+          "override_personas": ["string"]
+        }
+      ],
+      "persona_associations": {
+        "persona_name": "float (0.0-1.0, how strongly associated)"
+      }
+    },
+
+    "Theme": {
+      "id": "string (uuid7)",
+      "name": "string (love|rebellion|identity|loss|joy|etc)",
+      "description": "string",
+      "embedding": "float[384]",
+      "emotional_tone": ["string"],
+      "archetypal_examples": ["string"],
+      "rhyme_family_associations": ["string"],
+      "persona_fit": {
+        "persona_name": "float (0.0-1.0)"
+      }
+    },
+
+    "Pattern": {
+      "id": "string (uuid7)",
+      "name": "string (AABB|ABAB|XAXA|etc)",
+      "description": "string",
+      "embedding": "float[64]",
+      "meter_type": "string (iambic|trochaic|free|etc)",
+      "line_length_range": [2, 20],
+      "example_structures": ["string"],
+      "difficulty": "string (enum: easy|moderate|hard|advanced)"
+    },
+
+    "ContrariusEdge": {
+      "id": "string (uuid7)",
+      "finding_a_id": "string (Finding.id)",
+      "finding_b_id": "string (Finding.id)",
+      "conflict_type": "string (enum: direct_contradiction|partial_overlap|scope_mismatch|confidence_variation|team_disagreement|evidence_quality)",
+      "severity": "string (enum: low|medium|high|critical)",
+      "summary": "string (what's the conflict?)",
+      "resolution_status": "string (enum: pending_audit|needs_research|resolved|accepted_disagreement)",
+      "resolution_notes": "string",
+      "resolved_by": "string (actor who resolved)",
+      "resolved_at": "ISO8601",
+      "audit_priority": "integer (1-10, higher = review first)"
+    },
+
+    "HermesIntegrationEdge": {
+      "id": "string (uuid7)",
+      "finding_id": "string (Finding.id)",
+      "brain_region": "string (beliefs|memory|personas|lexicon|patternPacks|occasionPacks|crossroads|roadmap)",
+      "mapping_type": "string",
+      "confidence": "float (0.0-1.0)",
+      "target_key_path": "string (JSONPath)",
+      "integration_status": "string (enum: proposed|approved|integrated|reverted)",
+      "integrated_at": "ISO8601",
+      "integration_diff": "string (JSON Patch RFC 6902)",
+      "validation_passed": "boolean"
+    }
+  },
+
+  "indices": {
+    "semantic": {
+      "type": "vector_index",
+      "dimensions": 384,
+      "dtype": "float32",
+      "quantization": {
+        "type": "int8",
+        "compression_ratio": "4:1",
+        "enabled": true
+      },
+      "backend": "faiss_ivf",
+      "metric": "cosine_similarity",
+      "routing_example": "Find findings about 'urban grit theme' with confidence > 0.8",
+      "file": "embeddings/semantic_index.pkl"
+    },
+
+    "phonetic": {
+      "type": "vector_index",
+      "dimensions": 96,
+      "dtype": "float32",
+      "quantization": {
+        "type": "none",
+        "compression_ratio": "1:1",
+        "enabled": false,
+        "reason": "rhyming precision critical"
+      },
+      "backend": "faiss_flat",
+      "metric": "cosine_similarity",
+      "routing_example": "Find rhymes for 'day' in the -AY family",
+      "file": "embeddings/phonetic_index.pkl"
+    },
+
+    "structural": {
+      "type": "vector_index",
+      "dimensions": 64,
+      "dtype": "float16",
+      "quantization": {
+        "type": "int4",
+        "compression_ratio": "8:1",
+        "enabled": true
+      },
+      "backend": "faiss_ivf",
+      "metric": "cosine_similarity",
+      "routing_example": "Find patterns matching 'AABB meter with 8-syllable lines'",
+      "file": "embeddings/structural_index.pkl"
+    },
+
+    "team_origin": {
+      "type": "categorical_index",
+      "categories": [
+        "pattern-linguists",
+        "semantic-cartographers",
+        "phonetic-embeddors",
+        "style-archeologists",
+        "decision-cartographers",
+        "latent-geometers",
+        "values-stewards",
+        "librarian"
+      ],
+      "routing_example": "Filter findings only from phonetic-embeddors team",
+      "file": "embeddings/team_index.pkl"
+    },
+
+    "theme_cluster": {
+      "type": "clustering_index",
+      "dimensions": 384,
+      "dtype": "float32",
+      "clustering_method": "kmeans",
+      "n_clusters": 60,
+      "routing_example": "Find all findings in love-cluster with high confidence",
+      "file": "embeddings/theme_clusters.pkl"
+    },
+
+    "contradiction": {
+      "type": "graph_index",
+      "backend": "findings.db (contradiction_edges table)",
+      "node_type": "ContrariusEdge",
+      "routing_example": "Find all unresolved contradictions with severity >= high",
+      "file": "findings.db"
+    },
+
+    "hermes_integration": {
+      "type": "graph_index",
+      "backend": "findings.db (hermes_integration_edges table)",
+      "node_type": "HermesIntegrationEdge",
+      "routing_example": "Find findings that integrate into beliefs.json",
+      "file": "findings.db"
+    }
+  },
+
+  "ingestion_pipeline": {
+    "stages": [
+      {
+        "number": 1,
+        "name": "WATCH & DETECT",
+        "input": "training/research/raw_findings/*.jsonl",
+        "action": "Detect new finding files since last run",
+        "output": "List of new findings"
+      },
+      {
+        "number": 2,
+        "name": "INGEST & VALIDATE",
+        "input": "Raw findings JSONL lines",
+        "action": "Parse, validate schema, assign UUIDs",
+        "output": "Validated finding objects"
+      },
+      {
+        "number": 3,
+        "name": "ENRICH",
+        "input": "Validated findings",
+        "action": "Add metadata (timestamps, team, corpus size, etc)",
+        "output": "Enriched findings"
+      },
+      {
+        "number": 4,
+        "name": "VECTORIZE",
+        "input": "Enriched findings",
+        "action": "Generate semantic(384) + phonetic(96) + structural(64) embeddings",
+        "output": "Vectorized findings"
+      },
+      {
+        "number": 5,
+        "name": "INDEX",
+        "input": "Vectorized findings",
+        "action": "Store in 7 indices (semantic, phonetic, structural, team, theme, contradiction, hermes)",
+        "output": "Indexed vectors"
+      },
+      {
+        "number": 6,
+        "name": "DETECT CONTRADICTIONS",
+        "input": "Indexed findings + existing findings",
+        "action": "Query for conflicts, create ContrariusEdges",
+        "output": "Contradiction graph"
+      },
+      {
+        "number": 7,
+        "name": "VALIDATE QUALITY",
+        "input": "Findings with contradictions detected",
+        "action": "Check confidence, bias markers, evidence quality",
+        "output": "Quality-verified findings"
+      },
+      {
+        "number": 8,
+        "name": "MAP TO HERMES",
+        "input": "Quality-verified findings",
+        "action": "Route to HERMES brain regions, create integration edges",
+        "output": "HermesIntegrationEdge objects"
+      },
+      {
+        "number": 9,
+        "name": "AUDIT & LOG",
+        "input": "Complete findings + edges",
+        "action": "Append to validated_findings.jsonl, update indices.json",
+        "output": "Immutable audit trail"
+      },
+      {
+        "number": 10,
+        "name": "REPORT",
+        "input": "Ingestion stats",
+        "action": "Update EXECUTION_LOG + AUDIT_REPORT",
+        "output": "Human-readable summary"
+      }
+    ],
+    "runtime_target_per_finding": "< 100ms",
+    "scale_target": "200+ findings/night (Week 2+)"
+  },
+
+  "contradiction_detection": {
+    "conflict_types": [
+      {
+        "name": "direct_contradiction",
+        "definition": "Finding A directly opposes Finding B (high similarity, opposite conclusions)",
+        "detection_method": "semantic_similarity > 0.8 AND conclusion_polarity_opposite",
+        "resolution_strategies": [
+          "Accept both (different scopes/contexts)",
+          "Investigate evidence quality difference",
+          "Flag for team discussion"
+        ]
+      },
+      {
+        "name": "partial_overlap",
+        "definition": "Findings overlap partially but make different claims",
+        "detection_method": "semantic_similarity 0.6-0.8 AND claims_diverge",
+        "resolution_strategies": [
+          "Clarify scope boundaries",
+          "Merge into unified finding",
+          "Accept both with confidence adjustments"
+        ]
+      },
+      {
+        "name": "scope_mismatch",
+        "definition": "Findings describe different populations/contexts",
+        "detection_method": "similar claims BUT team/domain/context differ",
+        "resolution_strategies": [
+          "Add context qualifiers",
+          "Accept both with conditional routing"
+        ]
+      },
+      {
+        "name": "confidence_variation",
+        "definition": "Same finding, different confidence levels from different teams",
+        "detection_method": "text_similarity > 0.9 AND confidence_difference > 0.3",
+        "resolution_strategies": [
+          "Average confidences (Bayesian fusion)",
+          "Investigate evidence quality",
+          "Weight by team track record"
+        ]
+      },
+      {
+        "name": "team_disagreement",
+        "definition": "Two teams fundamentally disagree",
+        "detection_method": "finding_a.team != finding_b.team AND direct_contradiction",
+        "resolution_strategies": [
+          "Escalate to Senior Editor",
+          "Request additional research",
+          "Document as open question"
+        ]
+      },
+      {
+        "name": "evidence_quality",
+        "definition": "Same claim, but evidence quality differs significantly",
+        "detection_method": "claims_match BUT evidence_grade_difference > threshold",
+        "resolution_strategies": [
+          "Prefer higher-quality evidence",
+          "Request additional evidence from lower-quality source"
+        ]
+      }
+    ]
+  },
+
+  "conflict_resolution_rules": {
+    "automatic_resolution": [
+      {
+        "condition": "confidence_variation AND evidence_quality_clear",
+        "action": "Accept higher-quality evidence, adjust confidence via Bayesian fusion"
+      },
+      {
+        "condition": "scope_mismatch AND contexts_clearly_different",
+        "action": "Accept both findings with context qualifiers, no merge"
+      },
+      {
+        "condition": "partial_overlap AND one_is_strict_subset",
+        "action": "Merge findings (subset absorbed into superset)"
+      }
+    ],
+    "escalation_required": [
+      {
+        "condition": "direct_contradiction",
+        "escalate_to": "Senior Editor + involved teams",
+        "decision_window": "48 hours"
+      },
+      {
+        "condition": "team_disagreement AND severity=critical",
+        "escalate_to": "HERMES QA + Head of Research",
+        "decision_window": "1 week"
+      }
+    ]
+  },
+
+  "hermes_brain_regions": {
+    "beliefs.json": {
+      "purpose": "Core lyrical philosophy, theme definitions, ethical boundaries",
+      "node_types_accepted": ["Finding"],
+      "integration_types": ["direct_insert", "merge_cluster"],
+      "example_mappings": [
+        {
+          "finding_domain": "semantic",
+          "finding_example": "love-theme-cluster contains vulnerability + strength",
+          "hermes_target": "themes.love.characteristics",
+          "mapping_type": "merge_cluster"
+        }
+      ]
+    },
+    "memory.json": {
+      "purpose": "Episodic memory: lyric examples, patterns, style references",
+      "node_types_accepted": ["Finding", "Vocabulary"],
+      "integration_types": ["direct_insert", "extend_pattern"],
+      "example_mappings": [
+        {
+          "finding_domain": "structural",
+          "finding_example": "AABB pattern dominates pop lyrics (80% frequency)",
+          "hermes_target": "patterns.AABB.examples",
+          "mapping_type": "extend_pattern"
+        }
+      ]
+    },
+    "personas.json": {
+      "purpose": "Lyrical voices, archetypes, persona characteristics",
+      "node_types_accepted": ["Finding"],
+      "integration_types": ["direct_insert", "merge_cluster"],
+      "example_mappings": [
+        {
+          "finding_domain": "archetype",
+          "finding_example": "storyteller-persona uses metaphor + specificity",
+          "hermes_target": "personas.storyteller.voice_characteristics",
+          "mapping_type": "merge_cluster"
+        }
+      ]
+    },
+    "lexicon/core.json": {
+      "purpose": "Vocabulary: words, rhyme families, frequency, constraints",
+      "node_types_accepted": ["Vocabulary"],
+      "integration_types": ["direct_insert"],
+      "example_mappings": [
+        {
+          "finding_domain": "phonetic",
+          "finding_example": "rhyme-family: -AY (day, way, say, play, stay)",
+          "hermes_target": "rhyme_families.ay.members",
+          "mapping_type": "direct_insert"
+        }
+      ]
+    },
+    "patternPacks.json": {
+      "purpose": "Rhyme schemes, meter patterns, lyric structures",
+      "node_types_accepted": ["Pattern"],
+      "integration_types": ["direct_insert", "extend_pattern"],
+      "example_mappings": []
+    },
+    "occasionPacks.json": {
+      "purpose": "Occasion-specific lyrics (love song, protest, celebration)",
+      "node_types_accepted": ["Finding"],
+      "integration_types": ["merge_cluster"],
+      "example_mappings": []
+    },
+    "crossroads.json": {
+      "purpose": "Decision points, constraint enforcement, model choice logic",
+      "node_types_accepted": ["Finding"],
+      "integration_types": ["constrain_output", "inform_decision"],
+      "example_mappings": []
+    },
+    "roadmap.json": {
+      "purpose": "Model improvement priorities, research gaps, next frontiers",
+      "node_types_accepted": ["Finding"],
+      "integration_types": ["inform_decision"],
+      "example_mappings": []
+    }
+  },
+
+  "query_api": {
+    "semantic_search": {
+      "endpoint": "query_semantic(embedding, top_k, min_confidence, teams_filter)",
+      "returns": "List[Finding] sorted by cosine_similarity",
+      "example": "Find all findings about love-theme with confidence > 0.8 from semantic-cartographers"
+    },
+    "phonetic_search": {
+      "endpoint": "query_phonetic(embedding, top_k, rhyme_family_filter)",
+      "returns": "List[Vocabulary] sorted by phonetic_similarity",
+      "example": "Find all rhymes in -AY family matching 'day' phonetically"
+    },
+    "cross_team_query": {
+      "endpoint": "query_multi(domain, theme, team, min_confidence, max_contradictions)",
+      "returns": "Integrated findings from multiple teams with conflict markers",
+      "example": "Find all findings about AABB-pattern from pattern-linguists AND phonetic-embeddors"
+    },
+    "contradiction_query": {
+      "endpoint": "query_contradictions(finding_id, severity, resolution_status)",
+      "returns": "List[ContrariusEdge] with conflict details",
+      "example": "Find all unresolved contradictions with severity >= high"
+    },
+    "hermes_integration_query": {
+      "endpoint": "query_hermes_routes(brain_region, confidence_threshold, integration_status)",
+      "returns": "List[HermesIntegrationEdge] with mapping details",
+      "example": "Find all findings ready to integrate into beliefs.json"
+    }
+  },
+
+  "monitoring_and_audit": {
+    "metrics_tracked": [
+      "total_findings_indexed",
+      "total_vectors_stored",
+      "total_disk_usage_mb",
+      "query_cache_hit_ratio",
+      "contradiction_detection_rate",
+      "quality_failure_rate",
+      "average_ingestion_time_per_finding_ms"
+    ],
+    "audit_trail": {
+      "location": "validated_findings.jsonl (append-only)",
+      "fields": ["finding_id", "team", "timestamp", "embeddings_hash", "integration_status"]
+    },
+    "daily_reports": {
+      "location": "docs/EXECUTION_LOG.md",
+      "contents": "Ingestion stats, contradictions detected, integrations completed, failures"
+    },
+    "weekly_audit": {
+      "location": "docs/AUDIT_REPORT.md",
+      "frequency": "Every Monday",
+      "review_scope": "Quality violations, contradiction resolution, model impact"
+    }
+  }
+}
