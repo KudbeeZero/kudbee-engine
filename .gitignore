@@ -1,0 +1,7 @@
+.env.local
+.token_env
+training/adapters/
+training/distill/accepted.jsonl
+training/distill/raw_pilot.jsonl
+__pycache__/
+*.pyc

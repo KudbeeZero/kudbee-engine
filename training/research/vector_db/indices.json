@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "created": "2026-01-04",
+  "indices": {
+    "semantic": {
+      "name": "Semantic Search",
+      "dimensions": 384,
+      "dtype": "float32",
+      "quantized": "int8",
+      "compression": "4:1",
+      "routing_query": "(text|theme|meaning) similarity search",
+      "file": "embeddings/semantic_index.pkl",
+      "status": "pending_build"
+    },
+    "phonetic": {
+      "name": "Phonetic Search",
+      "dimensions": 96,
+      "dtype": "float32",
+      "quantized": "None",
+      "compression": "1:1",
+      "routing_query": "rhyme family + phonetic similarity",
+      "file": "embeddings/phonetic_index.pkl",
+      "status": "pending_build"
+    },
+    "structural": {
+      "name": "Structural Patterns",
+      "dimensions": 64,
+      "dtype": "float16",
+      "quantized": "int4",
+      "compression": "8:1",
+      "routing_query": "meter, rhyme scheme, section type",
+      "file": "embeddings/structural_index.pkl",
+      "status": "pending_build"
+    },
+    "team_origin": {
+      "name": "Team Origin Filter",
+      "type": "categorical",
+      "categories": [
+        "pattern-linguists",
+        "semantic-cartographers",
+        "phonetic-embeddors",
+        "style-archeologists",
+        "decision-cartographers",
+        "latent-geometers",
+        "values-stewards",
+        "librarian"
+      ],
+      "routing_query": "findings by originating team",
+      "file": "embeddings/team_index.pkl",
+      "status": "pending_build"
+    },
+    "theme_cluster": {
+      "name": "Theme Clustering",
+      "dimensions": 384,
+      "dtype": "float32",
+      "clustering_method": "kmeans",
+      "n_clusters": 60,
+      "routing_query": "multi-dimensional theme + confidence + team",
+      "file": "embeddings/theme_clusters.pkl",
+      "status": "pending_build"
+    },
+    "contradiction": {
+      "name": "Contradiction Graph",
+      "type": "graph_edges",
+      "routing_query": "findings that contradict this finding",
+      "file": "findings.db (edges table)",
+      "status": "pending_build"
+    },
+    "hermes_integration": {
+      "name": "HERMES Brain Region Mapping",
+      "type": "categorical",
+      "categories": [
+        "beliefs.json",
+        "memory.json",
+        "personas.json",
+        "patternPacks.json",
+        "occasionPacks.json",
+        "crossroads.json",
+        "lexicon/core.json",
+        "roadmap.json"
+      ],
+      "routing_query": "which findings integrate into which brain regions",
+      "file": "findings.db (feeds_into edges)",
+      "status": "pending_build"
+    }
+  },
+  "metadata": {
+    "total_findings_indexed": 0,
+    "total_vectors_stored": 0,
+    "total_disk_usage_mb": 0,
+    "last_audit": null,
+    "last_rebuild": null,
+    "query_cache_hits": 0,
+    "query_cache_misses": 0
+  },
+  "notes": "All indices built on-demand as findings arrive from research teams. Librarian orchestrates vectorization + index maintenance."
+}
