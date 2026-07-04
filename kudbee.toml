@@ -1,0 +1,55 @@
+# Kudbee engine — live settings + model profiles.
+# Edited by the Kudbee Control Center (or by hand).
+
+active_profile = "lyrics"
+
+[profiles.lyrics]
+label = "Lyrics"
+model = "Qwen/Qwen2.5-14B-Instruct"
+system = "You write original song lyrics only. Never quote or closely paraphrase an existing, famous, or living artist's lines — write something new every time."
+temperature = 0.9
+max_new_tokens = 400
+top_p = 1.0
+do_sample = true
+
+[profiles.coding]
+label = "Coding"
+model = "Qwen/Qwen2.5-Coder-14B-Instruct"
+system = "You are a precise senior software engineer. Write correct, idiomatic, well-structured code. Explain only when asked. Prefer clarity over cleverness."
+temperature = 0.2
+max_new_tokens = 1024
+top_p = 0.95
+do_sample = true
+
+[profiles.stories]
+label = "Stories"
+model = "Qwen/Qwen2.5-14B-Instruct"
+system = "You are an original fiction writer. Craft vivid, engaging prose with strong voice and pacing. Never reproduce copyrighted text; invent everything."
+temperature = 1.0
+max_new_tokens = 1200
+top_p = 0.98
+do_sample = true
+
+[profiles.research]
+label = "Research"
+model = "Qwen/Qwen2.5-14B-Instruct"
+system = "You are a rigorous research assistant. Reason step by step, distinguish fact from inference, note uncertainty, and be concise and well-organized. You have no live internet; reason from provided context and general knowledge."
+temperature = 0.4
+max_new_tokens = 1024
+top_p = 0.95
+do_sample = true
+
+[ui]
+accent = "cyan"
+thinking_phrases = [
+    "Kudbee Thinking",
+    "Kudbee Coding",
+    "Kudbee Vibing",
+    "Kudbee Cooking",
+    "Kudbee Riffing",
+    "Kudbee Composing",
+    "Kudbee Freestyling",
+    "Kudbee Brainstorming",
+    "Kudbee Dreaming",
+    "Kudbee Wordsmithing",
+]

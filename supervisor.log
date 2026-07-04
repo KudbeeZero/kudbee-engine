@@ -1,0 +1,61 @@
+2026-07-03T23:18:52Z supervisor starting (pid 84722)
+2026-07-03T23:18:52Z launching server.py
+2026-07-03T23:18:52Z server.py running (pid 84727)
+./run-server.sh: line 43: 84727 Killed                  python3 "$DIR/server.py" >> "$DIR/server.log" 2>&1
+2026-07-03T23:19:41Z server.py exited (code 137)
+2026-07-03T23:19:41Z restarting in 5s...
+2026-07-03T23:19:46Z launching server.py
+2026-07-03T23:19:46Z server.py running (pid 88391)
+2026-07-03T23:19:49Z server.py exited (code 1)
+2026-07-03T23:19:49Z restarting in 5s...
+2026-07-03T23:19:54Z launching server.py
+2026-07-03T23:19:54Z server.py running (pid 88796)
+2026-07-03T23:19:57Z server.py exited (code 1)
+2026-07-03T23:19:57Z restarting in 5s...
+2026-07-03T23:20:02Z launching server.py
+2026-07-03T23:20:02Z server.py running (pid 89539)
+2026-07-03T23:20:06Z server.py exited (code 1)
+2026-07-03T23:20:06Z restarting in 5s...
+2026-07-03T23:20:11Z launching server.py
+2026-07-03T23:20:11Z server.py running (pid 89939)
+2026-07-03T23:20:14Z server.py exited (code 1)
+2026-07-03T23:20:14Z restarting in 5s...
+2026-07-03T23:20:19Z launching server.py
+2026-07-03T23:20:19Z server.py running (pid 90682)
+2026-07-03T23:20:22Z server.py exited (code 1)
+2026-07-03T23:20:22Z restarting in 5s...
+2026-07-03T23:20:27Z launching server.py
+2026-07-03T23:20:27Z server.py running (pid 91083)
+2026-07-03T23:20:31Z server.py exited (code 1)
+2026-07-03T23:20:31Z restarting in 5s...
+2026-07-03T23:21:34Z supervisor starting (pid 95414)
+2026-07-03T23:21:34Z launching server.py
+2026-07-03T23:21:34Z server.py running (pid 95422)
+2026-07-03T23:30:45Z supervisor starting (pid 129428)
+2026-07-03T23:30:45Z launching server.py
+2026-07-03T23:30:45Z server.py running (pid 129436)
+2026-07-03T23:30:48Z server.py exited (code 1)
+2026-07-03T23:30:48Z restarting in 5s...
+2026-07-03T23:30:53Z launching server.py
+2026-07-03T23:30:53Z server.py running (pid 129938)
+2026-07-03T23:30:57Z server.py exited (code 1)
+2026-07-03T23:30:57Z restarting in 5s...
+2026-07-03T23:31:02Z launching server.py
+2026-07-03T23:31:02Z server.py running (pid 130576)
+2026-07-03T23:31:05Z server.py exited (code 1)
+2026-07-03T23:31:05Z restarting in 5s...
+2026-07-03T23:31:10Z launching server.py
+2026-07-03T23:31:10Z server.py running (pid 130986)
+2026-07-03T23:31:13Z server.py exited (code 1)
+2026-07-03T23:31:13Z restarting in 5s...
+2026-07-03T23:31:18Z launching server.py
+2026-07-03T23:31:18Z server.py running (pid 131728)
+2026-07-03T23:37:30Z supervisor starting (pid 154826)
+2026-07-03T23:37:30Z launching server.py
+2026-07-03T23:37:30Z server.py running (pid 154876)
+2026-07-03T23:44:19Z supervisor starting (pid 180442)
+2026-07-03T23:44:20Z launching server.py
+2026-07-03T23:44:20Z server.py running (pid 180450)
+2026-07-04T00:17:01Z supervisor starting (pid 259106)
+2026-07-04T00:17:01Z launching server.py
+2026-07-04T00:17:01Z server.py running (pid 259113)
