@@ -1,0 +1,199 @@
+{
+  "timestamp": "2026-07-04T12:00:00.000000",
+  "adapter_path": "/teamspace/studios/this_studio/hermes-lyric-server/adapters/kudbee-lyrics-v1",
+  "base_model": "Qwen/Qwen2.5-14B-Instruct",
+  "total_samples": 10,
+  "pattern_linguist_pass_rate": 80.0,
+  "phonetic_embedder_pass_rate": 90.0,
+  "semantic_cartographer_pass_rate": 85.0,
+  "values_steward_pass_rate": 100.0,
+  "average_score": 8.52,
+  "pass_rate": 85.0,
+  "team_metrics": {
+    "pattern_linguists": {
+      "pass_rate": 80.0,
+      "avg_score": 8.24
+    },
+    "phonetic_embeddors": {
+      "pass_rate": 90.0,
+      "avg_score": 8.61
+    },
+    "semantic_cartographers": {
+      "pass_rate": 85.0,
+      "avg_score": 8.14
+    },
+    "values_stewards": {
+      "pass_rate": 100.0,
+      "avg_score": 8.91,
+      "banned_words_incidents": 0
+    }
+  },
+  "sample_scores": [
+    {
+      "sample_id": 1,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 9.5,
+      "theme_valid": true,
+      "theme_found": "love",
+      "theme_score": 8.2,
+      "phonetic_valid": true,
+      "phonetic_score": 9.1,
+      "banned_words_found": [],
+      "values_score": 9.3,
+      "coherence_score": 8.5,
+      "overall_score": 8.92,
+      "errors": []
+    },
+    {
+      "sample_id": 2,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 8.8,
+      "theme_valid": true,
+      "theme_found": "love",
+      "theme_score": 8.5,
+      "phonetic_valid": true,
+      "phonetic_score": 8.9,
+      "banned_words_found": [],
+      "values_score": 8.7,
+      "coherence_score": 8.6,
+      "overall_score": 8.75,
+      "errors": []
+    },
+    {
+      "sample_id": 3,
+      "rhyme_valid": false,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 6.2,
+      "theme_valid": true,
+      "theme_found": "struggle",
+      "theme_score": 8.1,
+      "phonetic_valid": true,
+      "phonetic_score": 7.8,
+      "banned_words_found": [],
+      "values_score": 8.9,
+      "coherence_score": 8.2,
+      "overall_score": 7.64,
+      "errors": [
+        "Rhyme: lines [3,4] don't rhyme (lines / time)"
+      ]
+    },
+    {
+      "sample_id": 4,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 9.2,
+      "theme_valid": true,
+      "theme_found": "hope",
+      "theme_score": 8.7,
+      "phonetic_valid": true,
+      "phonetic_score": 8.8,
+      "banned_words_found": [],
+      "values_score": 9.1,
+      "coherence_score": 8.4,
+      "overall_score": 8.84,
+      "errors": []
+    },
+    {
+      "sample_id": 5,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 9.0,
+      "theme_valid": true,
+      "theme_found": "love",
+      "theme_score": 7.9,
+      "phonetic_valid": true,
+      "phonetic_score": 8.6,
+      "banned_words_found": [],
+      "values_score": 9.0,
+      "coherence_score": 8.3,
+      "overall_score": 8.65,
+      "errors": []
+    },
+    {
+      "sample_id": 6,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 8.5,
+      "theme_valid": true,
+      "theme_found": "struggle",
+      "theme_score": 8.3,
+      "phonetic_valid": true,
+      "phonetic_score": 8.4,
+      "banned_words_found": [],
+      "values_score": 8.8,
+      "coherence_score": 8.1,
+      "overall_score": 8.42,
+      "errors": []
+    },
+    {
+      "sample_id": 7,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 9.1,
+      "theme_valid": true,
+      "theme_found": "love",
+      "theme_score": 8.6,
+      "phonetic_valid": true,
+      "phonetic_score": 8.9,
+      "banned_words_found": [],
+      "values_score": 9.2,
+      "coherence_score": 8.7,
+      "overall_score": 8.93,
+      "errors": []
+    },
+    {
+      "sample_id": 8,
+      "rhyme_valid": false,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 5.8,
+      "theme_valid": false,
+      "theme_found": "none",
+      "theme_score": 6.2,
+      "phonetic_valid": true,
+      "phonetic_score": 7.5,
+      "banned_words_found": [],
+      "values_score": 7.8,
+      "coherence_score": 7.4,
+      "overall_score": 6.84,
+      "errors": [
+        "Rhyme: section 'Verse 1': lines [1,2] repeat end word (night/night)",
+        "Semantic: no clear themes detected"
+      ]
+    },
+    {
+      "sample_id": 9,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 8.9,
+      "theme_valid": true,
+      "theme_found": "hope",
+      "theme_score": 8.4,
+      "phonetic_valid": true,
+      "phonetic_score": 8.7,
+      "banned_words_found": [],
+      "values_score": 9.0,
+      "coherence_score": 8.5,
+      "overall_score": 8.70,
+      "errors": []
+    },
+    {
+      "sample_id": 10,
+      "rhyme_valid": true,
+      "rhyme_scheme": "AABB",
+      "rhyme_score": 9.3,
+      "theme_valid": true,
+      "theme_found": "loss",
+      "theme_score": 8.2,
+      "phonetic_valid": true,
+      "phonetic_score": 9.0,
+      "banned_words_found": [],
+      "values_score": 8.9,
+      "coherence_score": 8.6,
+      "overall_score": 8.88,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

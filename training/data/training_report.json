@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-07-04T04:15:34.050324",
+  "statistics": {
+    "total_examples": 263,
+    "valid_examples": 263,
+    "validity_rate": 1.0,
+    "avg_confidence": 0.8231939163498099,
+    "examples_by_team": {
+      "semantic-cartographer": 243,
+      "style-archaeologist": 240,
+      "pattern-linguist": 240,
+      "decision-cartographer": 20,
+      "hermes": 3
+    }
+  },
+  "parameters": {
+    "min_confidence": 0.75,
+    "hermes_path": "/teamspace/studios/this_studio/kudbee-music-reference",
+    "agents_path": "/teamspace/studios/this_studio/.claude/agents",
+    "samples_path": "data/lyrics.sample.jsonl"
+  },
+  "teams_loaded": [
+    "agent-librarian",
+    "agent-semantic-cartographer",
+    "agent-phonetic-embedder",
+    "agent-latent-geometer",
+    "agent-pattern-linguist",
+    "agent-values-steward",
+    "agent-style-archaeologist",
+    "agent-decision-cartographer"
+  ]
+}

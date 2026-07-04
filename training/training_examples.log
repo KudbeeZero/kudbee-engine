@@ -1,0 +1,89 @@
+2026-07-04 04:13:34,806 [INFO] ================================================================================
+2026-07-04 04:13:34,806 [INFO] KUDBEE LORA TRAINING DATA PIPELINE
+2026-07-04 04:13:34,806 [INFO] ================================================================================
+2026-07-04 04:13:34,807 [INFO] 
+Loading HERMES brain...
+2026-07-04 04:13:34,807 [INFO] Loaded 8 beliefs
+2026-07-04 04:13:34,807 [INFO] Loaded 6 personas
+2026-07-04 04:13:34,807 [INFO] 
+Loading research teams...
+2026-07-04 04:13:34,808 [WARNING] Findings file not found: /teamspace/studios/this_studio/.claude/agents/agent-librarian/memory/index_cards.jsonl
+2026-07-04 04:13:34,808 [INFO]   agent-semantic-cartographer: 15 findings
+2026-07-04 04:13:34,809 [INFO]   agent-phonetic-embedder: 44 findings
+2026-07-04 04:13:34,809 [INFO]   agent-latent-geometer: 15 findings
+2026-07-04 04:13:34,810 [INFO]   agent-pattern-linguist: 54 findings
+2026-07-04 04:13:34,811 [INFO]   agent-values-steward: 17 findings
+2026-07-04 04:13:34,811 [INFO]   agent-style-archaeologist: 13 findings
+2026-07-04 04:13:34,812 [INFO]   agent-decision-cartographer: 53 findings
+2026-07-04 04:13:34,812 [INFO] Loaded 8 research teams
+2026-07-04 04:13:34,812 [INFO] 
+Loading sample lyrics...
+2026-07-04 04:13:34,812 [INFO] Loaded 5 sample lyrics
+2026-07-04 04:13:34,812 [INFO] 
+Generating training examples...
+2026-07-04 04:13:34,812 [INFO] Generating training examples...
+2026-07-04 04:15:15,353 [INFO] ================================================================================
+2026-07-04 04:15:15,353 [INFO] KUDBEE LORA TRAINING DATA PIPELINE
+2026-07-04 04:15:15,353 [INFO] ================================================================================
+2026-07-04 04:15:15,353 [INFO] 
+Loading HERMES brain...
+2026-07-04 04:15:15,354 [INFO] Loaded 8 beliefs
+2026-07-04 04:15:15,354 [INFO] Loaded 6 personas
+2026-07-04 04:15:15,354 [INFO] 
+Loading research teams...
+2026-07-04 04:15:15,354 [WARNING] Findings file not found: /teamspace/studios/this_studio/.claude/agents/agent-librarian/memory/index_cards.jsonl
+2026-07-04 04:15:15,355 [INFO]   agent-semantic-cartographer: 15 findings
+2026-07-04 04:15:15,355 [INFO]   agent-phonetic-embedder: 44 findings
+2026-07-04 04:15:15,356 [INFO]   agent-latent-geometer: 15 findings
+2026-07-04 04:15:15,356 [INFO]   agent-pattern-linguist: 54 findings
+2026-07-04 04:15:15,357 [INFO]   agent-values-steward: 17 findings
+2026-07-04 04:15:15,357 [INFO]   agent-style-archaeologist: 13 findings
+2026-07-04 04:15:15,358 [INFO]   agent-decision-cartographer: 53 findings
+2026-07-04 04:15:15,358 [INFO] Loaded 8 research teams
+2026-07-04 04:15:15,358 [INFO] 
+Loading sample lyrics...
+2026-07-04 04:15:15,359 [INFO] Loaded 5 sample lyrics
+2026-07-04 04:15:15,359 [INFO] 
+Generating training examples...
+2026-07-04 04:15:15,359 [INFO] Generating training examples...
+2026-07-04 04:15:33,986 [INFO] ================================================================================
+2026-07-04 04:15:33,986 [INFO] KUDBEE LORA TRAINING DATA PIPELINE
+2026-07-04 04:15:33,987 [INFO] ================================================================================
+2026-07-04 04:15:33,987 [INFO] 
+Loading HERMES brain...
+2026-07-04 04:15:33,987 [INFO] Loaded 8 beliefs
+2026-07-04 04:15:33,988 [INFO] Loaded 6 personas
+2026-07-04 04:15:33,988 [INFO] 
+Loading research teams...
+2026-07-04 04:15:33,989 [WARNING] Findings file not found: /teamspace/studios/this_studio/.claude/agents/agent-librarian/memory/index_cards.jsonl
+2026-07-04 04:15:33,989 [INFO]   agent-semantic-cartographer: 15 findings
+2026-07-04 04:15:33,992 [INFO]   agent-phonetic-embedder: 44 findings
+2026-07-04 04:15:33,992 [INFO]   agent-latent-geometer: 15 findings
+2026-07-04 04:15:33,994 [INFO]   agent-pattern-linguist: 54 findings
+2026-07-04 04:15:33,994 [INFO]   agent-values-steward: 17 findings
+2026-07-04 04:15:33,995 [INFO]   agent-style-archaeologist: 13 findings
+2026-07-04 04:15:33,996 [INFO]   agent-decision-cartographer: 53 findings
+2026-07-04 04:15:33,996 [INFO] Loaded 8 research teams
+2026-07-04 04:15:33,996 [INFO] 
+Loading sample lyrics...
+2026-07-04 04:15:33,996 [INFO] Loaded 5 sample lyrics
+2026-07-04 04:15:33,997 [INFO] 
+Generating training examples...
+2026-07-04 04:15:33,997 [INFO] Generating training examples...
+2026-07-04 04:15:34,036 [INFO] Generated 263 examples before filtering
+2026-07-04 04:15:34,037 [INFO] 
+Writing 263 examples to data/training_data.jsonl...
+2026-07-04 04:15:34,050 [INFO] Writing report to data/training_report.json...
+2026-07-04 04:15:34,052 [INFO] 
+================================================================================
+2026-07-04 04:15:34,052 [INFO] PIPELINE COMPLETE
+2026-07-04 04:15:34,053 [INFO] ================================================================================
+2026-07-04 04:15:34,053 [INFO] Total examples: 263
+2026-07-04 04:15:34,053 [INFO] Valid examples: 263
+2026-07-04 04:15:34,053 [INFO] Validity rate: 100.0%
+2026-07-04 04:15:34,054 [INFO] Avg confidence: 0.823
+2026-07-04 04:15:34,054 [INFO] 
+Output: data/training_data.jsonl
+2026-07-04 04:15:34,054 [INFO] Report: data/training_report.json
+2026-07-04 04:15:34,055 [INFO] Log: training_examples.log
+2026-07-04 04:15:34,055 [INFO] ================================================================================
