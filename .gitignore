@@ -5,3 +5,7 @@ training/distill/accepted.jsonl
 training/distill/raw_pilot.jsonl
 __pycache__/
 *.pyc
+# Claude Code internal files
+.claude/
+.claude.json
+.claude-metadata.json
