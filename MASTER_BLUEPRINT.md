@@ -26,6 +26,31 @@ Building a **$1B-class novel lyric diffusion model** with:
 
 ---
 
+## PART 0.5: THE FOUR MODELS
+
+**Model 1: Lyric Diffusion** (Qwen2.5-14B)
+- Generates 4-line lyrics with constraints (rhyme, banned words, persona)
+- Training: Weeks 10-16 (research findings + distilled synthetic data)
+- Inference: `/predict` endpoint, PPH-Q quantization
+
+**Model 2: Research Synthesis** (Claude-based, ad-hoc)
+- Integrates 8 research teams' findings → latent space definitions
+- Task: Resolve contradictions, identify gaps, synthesize
+- Used by: Cross-Domain Synthesizer (Week 6-12)
+
+**Model 3: Constraint Enforcer** (Merged into Model 1)
+- Real-time validation (rhyme, banned words, persona, structure)
+- Inference: Filter + correct during diffusion
+
+**Model 4: Kudbee Claude Coding V4** ⭐ **NEW**
+- Orchestrates entire system (agents, workflows, infrastructure)
+- Training: Weeks 10-18 (agent logs, infrastructure code, decisions, metrics)
+- Training Team: Elite sub-agent engineers (MIT-level × 10)
+- Inference: Quarterback coordination (agent prompts, code generation, autonomous loop)
+- Capability: Self-improving system (Model V4 orchestrates Model 1 retraining, enables recursive loop)
+
+---
+
 ## PART 1: RESEARCH INFRASTRUCTURE
 
 ### 8 Teams + Librarian
