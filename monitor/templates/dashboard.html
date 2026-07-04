@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kudbee Lyric Diffusion - Live Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timestamp {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00d4ff;
+            font-family: 'Courier New', monospace;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-green {
+            background: rgba(0, 255, 100, 0.2);
+            color: #00ff64;
+            border: 1px solid rgba(0, 255, 100, 0.4);
+        }
+
+        .status-yellow {
+            background: rgba(255, 200, 0, 0.2);
+            color: #ffc800;
+            border: 1px solid rgba(255, 200, 0, 0.4);
+        }
+
+        .status-red {
+            background: rgba(255, 0, 100, 0.2);
+            color: #ff0064;
+            border: 1px solid rgba(255, 0, 100, 0.4);
+        }
+
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .agent-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .agent-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .agent-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .agent-status {
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .agent-findings {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00d4ff;
+            font-family: 'Courier New', monospace;
+        }
+
+        .wide-card {
+            grid-column: 1 / -1;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .health-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .health-green {
+            background: #00ff64;
+            box-shadow: 0 0 10px rgba(0, 255, 100, 0.5);
+        }
+
+        .health-yellow {
+            background: #ffc800;
+            box-shadow: 0 0 10px rgba(255, 200, 0, 0.5);
+        }
+
+        .health-red {
+            background: #ff0064;
+            box-shadow: 0 0 10px rgba(255, 0, 100, 0.5);
+        }
+
+        .refreshing {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .error-message {
+            background: rgba(255, 0, 100, 0.1);
+            border: 1px solid rgba(255, 0, 100, 0.3);
+            color: #ff6b9d;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Kudbee Lyric Diffusion Monitor</h1>
+            <div style="text-align: right;">
+                <div class="timestamp">Last updated: <span id="timestamp">—</span></div>
+                <div class="timestamp">Refresh rate: 5s</div>
+            </div>
+        </div>
+
+        <!-- GPU & System -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-title">🎮 GPU Status</div>
+                <div class="metric">
+                    <span class="metric-label">Device</span>
+                    <span class="metric-value" id="gpu-device">—</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">VRAM Used</span>
+                    <span class="metric-value" id="gpu-vram">—</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="gpu-vram-bar" style="width: 0%"></div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Temperature</span>
+                    <span class="metric-value" id="gpu-temp">—</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Utilization</span>
+                    <span class="metric-value" id="gpu-util">—</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="gpu-util-bar" style="width: 0%"></div>
+                </div>
+                <div class="metric" style="margin-top: 10px;">
+                    <span class="metric-label">Status</span>
+                    <span id="gpu-status">
+                        <span class="health-indicator health-yellow"></span>Loading
+                    </span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">💾 System Resources</div>
+                <div class="metric">
+                    <span class="metric-label">CPU</span>
+                    <span class="metric-value" id="system-cpu">—</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="system-cpu-bar" style="width: 0%"></div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Memory</span>
+                    <span class="metric-value" id="system-mem">—</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="system-mem-bar" style="width: 0%"></div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Disk</span>
+                    <span class="metric-value" id="system-disk">—</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="system-disk-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Training Progress -->
+            <div class="card">
+                <div class="card-title">🚀 Training Data</div>
+                <div class="metric">
+                    <span class="metric-label">Status</span>
+                    <span id="training-status">
+                        <span class="status-badge status-yellow">Running</span>
+                    </span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Progress</span>
+                    <span class="metric-value" id="training-progress">—</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="training-bar" style="width: 0%"></div>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Cost (Haiku)</span>
+                    <span class="metric-value" id="training-cost">—</span>
+                </div>
+
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div class="card-title" style="margin: 0 0 10px 0;">LoRA Training</div>
+                    <div class="metric">
+                        <span class="metric-label">Checkpoint</span>
+                        <span id="lora-status">
+                            <span class="status-badge status-yellow">Queued</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Server Status -->
+            <div class="card">
+                <div class="card-title">🖥️ Inference Server</div>
+                <div class="metric">
+                    <span class="metric-label">Status</span>
+                    <span id="server-status">
+                        <span class="health-indicator health-yellow"></span>Checking...
+                    </span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Port</span>
+                    <span class="metric-value">:8000</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Models Loaded</span>
+                    <span class="metric-value" id="server-models">—</span>
+                </div>
+            </div>
+
+            <!-- Vector DB -->
+            <div class="card">
+                <div class="card-title">🔍 Vector Database</div>
+                <div class="metric">
+                    <span class="metric-label">Status</span>
+                    <span id="vectordb-status">
+                        <span class="health-indicator health-green"></span>Ready
+                    </span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Vectors</span>
+                    <span class="metric-value" id="vectordb-count">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Last Ingestion</span>
+                    <span class="metric-value" id="vectordb-updated">—</span>
+                </div>
+            </div>
+
+            <!-- Agent Overview -->
+            <div class="card">
+                <div class="card-title">👥 Agent Team</div>
+                <div class="metric">
+                    <span class="metric-label">Initialized</span>
+                    <span class="metric-value" id="agent-count">13/13</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Findings</span>
+                    <span class="metric-value" id="agent-findings">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Team Health</span>
+                    <span id="agent-health">
+                        <span class="health-indicator health-green"></span>Excellent
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13 Agents Detail Grid -->
+        <div class="card wide-card">
+            <div class="card-title">📊 Research Team Status</div>
+            <div class="agent-grid" id="agents-list">
+                <div style="text-align: center; color: #666; grid-column: 1 / -1; padding: 30px;">
+                    Loading agent status...
+                </div>
+            </div>
+        </div>
+
+        <!-- Vector DB Indices -->
+        <div class="card wide-card">
+            <div class="card-title">🗂️ Vector Index Health</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px;">
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; color: #888; margin-bottom: 5px;">Semantic (384d)</div>
+                    <div style="font-size: 18px; font-weight: 700; color: #00d4ff;">Ready</div>
+                </div>
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; color: #888; margin-bottom: 5px;">Phonetic (96d)</div>
+                    <div style="font-size: 18px; font-weight: 700; color: #00d4ff;">Ready</div>
+                </div>
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; color: #888; margin-bottom: 5px;">Structural (64d)</div>
+                    <div style="font-size: 18px; font-weight: 700; color: #00d4ff;">Ready</div>
+                </div>
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; color: #888; margin-bottom: 5px;">Team Origin</div>
+                    <div style="font-size: 18px; font-weight: 700; color: #00d4ff;">Ready</div>
+                </div>
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; color: #888; margin-bottom: 5px;">Theme Cluster</div>
+                    <div style="font-size: 18px; font-weight: 700; color: #00d4ff;">Ready</div>
+                </div>
+                <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 12px;">
+                    <div style="font-size: 11px; color: #888; margin-bottom: 5px;">Contradiction Graph</div>
+                    <div style="font-size: 18px; font-weight: 700; color: #00d4ff;">Ready</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "/api/metrics";
+        const UPDATE_INTERVAL = 5000; // 5 seconds
+
+        function updateDashboard() {
+            fetch(API_BASE)
+                .then(r => r.json())
+                .then(data => {
+                    updateTimestamp(data.timestamp);
+                    updateGPU(data.gpu);
+                    updateSystem(data.system);
+                    updateTraining(data.training);
+                    updateServer(data.server);
+                    updateVectorDB(data.vector_db);
+                    updateAgents(data.agents);
+                })
+                .catch(err => console.error("Error fetching metrics:", err));
+        }
+
+        function updateTimestamp(ts) {
+            if (ts) {
+                const date = new Date(ts);
+                document.getElementById("timestamp").textContent = date.toLocaleTimeString();
+            }
+        }
+
+        function updateGPU(data) {
+            if (data.error) {
+                document.getElementById("gpu-device").textContent = "Error";
+                return;
+            }
+
+            document.getElementById("gpu-device").textContent = data.device || "Unknown";
+            const vramPercent = data.memory_used_percent || 0;
+            document.getElementById("gpu-vram").textContent =
+                `${data.memory_used_mb}/${data.memory_total_mb} MB (${vramPercent}%)`;
+            document.getElementById("gpu-vram-bar").style.width = vramPercent + "%";
+            document.getElementById("gpu-temp").textContent =
+                data.temperature_c ? `${data.temperature_c}°C` : "N/A";
+            document.getElementById("gpu-util").textContent = (data.utilization_percent || 0) + "%";
+            document.getElementById("gpu-util-bar").style.width = (data.utilization_percent || 0) + "%";
+
+            const status = document.getElementById("gpu-status");
+            if (data.status === "healthy") {
+                status.innerHTML = '<span class="health-indicator health-green"></span>Healthy';
+            } else {
+                status.innerHTML = '<span class="health-indicator health-red"></span>Unavailable';
+            }
+        }
+
+        function updateSystem(data) {
+            if (data.error) return;
+
+            document.getElementById("system-cpu").textContent = (data.cpu_percent || 0).toFixed(1) + "%";
+            document.getElementById("system-cpu-bar").style.width = (data.cpu_percent || 0) + "%";
+
+            const memPercent = data.memory_percent || 0;
+            document.getElementById("system-mem").textContent =
+                `${data.memory_used_gb}/${data.memory_total_gb} GB (${memPercent}%)`;
+            document.getElementById("system-mem-bar").style.width = memPercent + "%";
+
+            const diskPercent = data.disk_percent || 0;
+            document.getElementById("system-disk").textContent =
+                `${data.disk_used_gb}/${data.disk_total_gb} GB (${diskPercent}%)`;
+            document.getElementById("system-disk-bar").style.width = diskPercent + "%";
+        }
+
+        function updateTraining(data) {
+            if (!data.data_generation) return;
+
+            const dg = data.data_generation;
+            const percent = Math.round((dg.examples / dg.target) * 100);
+            document.getElementById("training-progress").textContent =
+                `${dg.examples}/${dg.target}`;
+            document.getElementById("training-bar").style.width = percent + "%";
+            document.getElementById("training-cost").textContent = `$${dg.cost_usd}`;
+
+            const status = document.getElementById("training-status");
+            if (dg.status === "completed") {
+                status.innerHTML = '<span class="status-badge status-green">Completed</span>';
+            } else if (dg.status === "running") {
+                status.innerHTML = '<span class="status-badge status-yellow">Running</span>';
+            } else {
+                status.innerHTML = '<span class="status-badge status-yellow">Idle</span>';
+            }
+
+            if (data.lora_training && data.lora_training.checkpoint) {
+                document.getElementById("lora-status").innerHTML =
+                    '<span class="status-badge status-green">Ready (v1)</span>';
+            }
+        }
+
+        function updateServer(data) {
+            const status = document.getElementById("server-status");
+            if (data.status === "healthy") {
+                status.innerHTML = '<span class="health-indicator health-green"></span>Healthy';
+                document.getElementById("server-models").textContent = data.models_loaded || 1;
+            } else {
+                status.innerHTML = '<span class="health-indicator health-yellow"></span>Unavailable';
+                document.getElementById("server-models").textContent = "—";
+            }
+        }
+
+        function updateVectorDB(data) {
+            if (data.error) return;
+            document.getElementById("vectordb-count").textContent = data.total_vectors || 0;
+            document.getElementById("vectordb-updated").textContent =
+                data.last_ingestion || "Pending";
+        }
+
+        function updateAgents(agents) {
+            if (agents.error) return;
+
+            const container = document.getElementById("agents-list");
+            container.innerHTML = "";
+
+            let totalFindings = 0;
+            Object.entries(agents).forEach(([key, agent]) => {
+                totalFindings += agent.findings_count || 0;
+
+                const html = `
+                    <div class="agent-card">
+                        <div class="agent-name">${agent.name}</div>
+                        <div class="agent-status">
+                            <span class="health-indicator health-${agent.health === 'red' ? 'red' : agent.health === 'yellow' ? 'yellow' : 'green'}"></span>
+                            ${agent.status}
+                        </div>
+                        <div class="agent-findings">${agent.findings_count}</div>
+                        <div style="font-size: 10px; color: #666; margin-top: 5px;">findings</div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            document.getElementById("agent-count").textContent = Object.keys(agents).length + "/13";
+            document.getElementById("agent-findings").textContent = totalFindings;
+        }
+
+        // Initial update
+        updateDashboard();
+
+        // Auto-refresh
+        setInterval(updateDashboard, UPDATE_INTERVAL);
+    </script>
+</body>
+</html>

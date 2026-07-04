@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build: .
+    container_name: kudbee-monitor
+    ports:
+      - "5000:5000"
+    volumes:
+      - /teamspace/studios/this_studio/hermes-lyric-server:/app/server:ro
+      - /teamspace/studios/this_studio/.claude/agents:/app/agents:ro
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - kudbee-network
+
+networks:
+  kudbee-network:
+    driver: bridge
