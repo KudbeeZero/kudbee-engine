@@ -183,13 +183,62 @@ def get_server_status() -> Dict[str, Any]:
             return {
                 "status": "healthy",
                 "port": 8000,
-                "uptime_minutes": 0,  # Would need to track this
+                "uptime_minutes": 0,
                 "models_loaded": 1
             }
     except:
         pass
 
     return {"status": "unavailable", "port": 8000}
+
+
+def get_github_pr_status() -> Dict[str, Any]:
+    """Check GitHub PR statuses for all branches"""
+    try:
+        result = subprocess.run(
+            ["gh", "pr", "list", "--repo", "KudbeeZero/kudbee-music", "--json", "number,title,state,checks,reviews"],
+            capture_output=True,
+            text=True,
+            timeout=5
+        )
+        if result.returncode == 0:
+            prs = json.loads(result.stdout)
+            pr_status = {
+                "total_prs": len(prs),
+                "open": 0,
+                "draft": 0,
+                "checks_passing": 0,
+                "checks_failing": 0,
+                "pending_review": 0,
+                "prs": []
+            }
+
+            for pr in prs:
+                pr_info = {
+                    "number": pr.get("number"),
+                    "title": pr.get("title", "")[:50],
+                    "state": pr.get("state", "UNKNOWN"),
+                    "checks": "passing" if all(c.get("state") == "PASS" for c in pr.get("checks", [])) else "failing" if any(c.get("state") == "FAIL" for c in pr.get("checks", [])) else "pending",
+                    "review_state": "approved" if any(r.get("state") == "APPROVED" for r in pr.get("reviews", [])) else "pending" if pr.get("reviews") else "none"
+                }
+                pr_status["prs"].append(pr_info)
+
+                if pr.get("state") == "OPEN":
+                    pr_status["open"] += 1
+                elif pr.get("state") == "DRAFT":
+                    pr_status["draft"] += 1
+
+                if pr_info["checks"] == "passing":
+                    pr_status["checks_passing"] += 1
+                elif pr_info["checks"] == "failing":
+                    pr_status["checks_failing"] += 1
+
+                if pr_info["review_state"] == "pending":
+                    pr_status["pending_review"] += 1
+
+            return pr_status
+    except Exception as e:
+        return {"error": str(e), "total_prs": 0}
 
 
 def get_system_info() -> Dict[str, Any]:
@@ -225,6 +274,7 @@ def update_metrics():
                 metrics_cache["vector_db"] = get_vector_db_status()
                 metrics_cache["server"] = get_server_status()
                 metrics_cache["system"] = get_system_info()
+                metrics_cache["github_prs"] = get_github_pr_status()
         except Exception as e:
             print(f"Error updating metrics: {e}")
 
@@ -273,6 +323,12 @@ def api_server():
 def api_system():
     with metrics_lock:
         return jsonify(metrics_cache["system"])
+
+
+@app.route("/api/metrics/github-prs", methods=["GET"])
+def api_github_prs():
+    with metrics_lock:
+        return jsonify(metrics_cache.get("github_prs", {}))
 
 
 @app.route("/health", methods=["GET"])

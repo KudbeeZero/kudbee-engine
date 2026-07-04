@@ -421,6 +421,27 @@
                     </span>
                 </div>
             </div>
+
+            <!-- GitHub PR Status -->
+            <div class="card">
+                <div class="card-title">📋 GitHub PRs</div>
+                <div class="metric">
+                    <span class="metric-label">Open PRs</span>
+                    <span class="metric-value" id="github-open">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">CI Passing</span>
+                    <span class="metric-value" id="github-ci-pass">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">CI Failing</span>
+                    <span class="metric-value" id="github-ci-fail">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Pending Review</span>
+                    <span class="metric-value" id="github-pending">0</span>
+                </div>
+            </div>
         </div>
 
         <!-- 13 Agents Detail Grid -->
@@ -480,6 +501,7 @@
                     updateServer(data.server);
                     updateVectorDB(data.vector_db);
                     updateAgents(data.agents);
+                    updateGitHubPRs(data.github_prs);
                 })
                 .catch(err => console.error("Error fetching metrics:", err));
         }
@@ -601,6 +623,18 @@
 
             document.getElementById("agent-count").textContent = Object.keys(agents).length + "/13";
             document.getElementById("agent-findings").textContent = totalFindings;
+        }
+
+        function updateGitHubPRs(data) {
+            if (!data || data.error) {
+                document.getElementById("github-open").textContent = "—";
+                return;
+            }
+
+            document.getElementById("github-open").textContent = data.open || 0;
+            document.getElementById("github-ci-pass").textContent = data.checks_passing || 0;
+            document.getElementById("github-ci-fail").textContent = data.checks_failing || 0;
+            document.getElementById("github-pending").textContent = data.pending_review || 0;
         }
 
         // Initial update
